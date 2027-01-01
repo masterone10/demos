@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFFFFF">
+<title>عيادات خاطر للأسنان · أسنان</title>
+<!--
+  ================= متغيرات القالب ٦ : «الأسعار والأسئلة» =================
+  1) اسم العيادة ......... كلينيك ٣٦
+  2) المنطقة ............. الشيخ زايد، الجيزة
+  3) الرقم المعروض ....... 0100 000 0000
+  4) رقم الواتساب في اللينكات ... 201000000000
+  5) الألوان ............. :root (--blue --blue-soft --ink --line)
+  6) الصور ............... data-img="img1" (صورة العيادة)
+  7) كروت الأسعار ........ عناصر .plan (الاسم + السعر + سطر)
+  8) الأسئلة ............. عناصر <details> جوه .faq
+  ترتيب الأقسام: عنوان ← أسعار ← خدمات ← أسئلة شائعة ← رأي المرضى ← السعر.
+-->
+<style>
+:root{--blue:#2F6FED;--blue-soft:#EEF3FF;--ink:#1F2937;--muted:#6B7280;--line:#E5E7EB;--bg:#FFFFFF;--soft:#F8FAFC}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,Tahoma,sans-serif;font-size:15px;line-height:1.8;font-weight:400}
+a{color:inherit;text-decoration:none}
+bdi{white-space:nowrap}
+img{max-width:100%;display:block}
+.w{width:min(100% - 32px,1080px);margin-inline:auto}
+header{padding:14px 0 10px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.98rem}
+.logo i{width:28px;height:28px;border-radius:9px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:.72rem;font-style:normal;font-weight:700}
+.logo small{display:block;font-size:.56rem;color:var(--muted);font-weight:400;letter-spacing:.08em}
+.tel{font-size:.72rem;color:var(--blue);font-weight:600;background:var(--blue-soft);border-radius:999px;padding:7px 12px}
+nav{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .pills{display:flex;gap:6px;overflow-x:auto;padding:9px 0;scrollbar-width:none}
+nav .pills::-webkit-scrollbar{display:none}
+nav a{flex:0 0 auto;font-size:.72rem;color:#374151;border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+nav a.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.demo{background:#FFF7E6;color:#8A6A16;text-align:center;font-size:.66rem;padding:6px 12px;letter-spacing:.02em}
+.hero{padding:20px 0 0}
+h1{font-size:1.55rem;line-height:1.35;margin:0 0 8px;font-weight:700;letter-spacing:-.02em}
+.hero p{margin:0;color:var(--muted);font-size:.86rem;max-width:36ch}
+.hero .box{margin-top:14px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--soft)}
+.hero img{width:100%;height:170px;object-fit:cover}
+.hero .box .in{padding:12px 14px}
+.hero .box b{display:block;font-size:.86rem}
+.hero .box span{font-size:.74rem;color:var(--muted)}
+.hero .cta{display:flex;align-items:center;justify-content:center;margin-top:12px;background:var(--blue);color:#fff;border-radius:12px;padding:13px;font-weight:700;font-size:.9rem}
+section{padding-top:28px}
+h2{font-size:1.15rem;margin:0 0 3px;font-weight:700}
+.hero p.hero-name{font-size:.8rem;color:var(--blue);font-weight:700;margin:0 0 6px}
+.sub{font-size:.76rem;color:var(--muted);margin:0 0 14px}
+.plans{display:grid;gap:8px}
+.plan{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff;position:relative}
+.plan.hot{border-color:#BBD0FF;background:var(--blue-soft)}
+.plan .tag{position:absolute;top:12px;left:12px;font-size:.6rem;background:var(--blue);color:#fff;border-radius:999px;padding:2px 8px}
+.plan b{display:block;font-size:.9rem}
+.plan .pr{font-size:1.3rem;font-weight:700;color:var(--blue);margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.plan .pr small{font-size:.68rem;color:var(--muted);font-weight:400}
+.plan span{font-size:.74rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid div{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}
+.grid b{display:block;font-size:.84rem;margin-bottom:2px}
+.grid p{margin:0;font-size:.7rem;color:var(--muted);line-height:1.6}
+.faq details{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:7px;background:#fff}
+.faq summary{font-size:.86rem;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--blue);font-weight:700}
+.faq details[open] summary::after{content:"−"}
+.faq p{margin:8px 0 0;font-size:.8rem;color:var(--muted);line-height:1.75}
+.rev{display:grid;gap:8px}
+.rev .it{border:1px solid var(--line);border-radius:12px;padding:12px;font-size:.82rem;color:#374151;background:#fff}
+.rev .it b{display:block;font-size:.7rem;color:var(--muted);font-weight:400;margin-top:6px}
+.price{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:18px 15px;margin-top:26px}
+.price h2{font-size:.66rem;letter-spacing:.18em;color:var(--blue);margin:0 0 8px;font-weight:700}
+.price-text{margin:0;font-size:.86rem;line-height:1.95;color:#374151}
+.price a{display:inline-flex;margin-top:12px;background:var(--blue);color:#fff;border-radius:10px;padding:10px 16px;font-size:.8rem;font-weight:700}
+footer{padding:22px 0 92px;font-size:.7rem;color:var(--muted);line-height:1.9;border-top:1px solid var(--line);margin-top:26px}
+footer b{color:var(--ink);display:block;font-size:.8rem;margin-bottom:3px}
+.bar{position:fixed;inset-inline:0;bottom:0;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:9px 14px calc(9px + env(safe-area-inset-bottom));z-index:20}
+.bar a{display:flex;justify-content:center;background:var(--blue);color:#fff;border-radius:11px;padding:12px;font-weight:700;font-size:.88rem}
+@media(min-width:760px){
+ .hero .split{display:grid;grid-template-columns:1fr 420px;gap:30px;align-items:center}
+ h1{font-size:2.2rem}
+ .hero img{height:240px}
+ .plans{grid-template-columns:repeat(3,1fr)}
+ .grid{grid-template-columns:repeat(3,1fr)}
+ .rev{grid-template-columns:1fr 1fr}
+ .duo{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+ footer{padding-bottom:40px}
+}
+</style>
+</head>
+<body>
+<header class="w">
+  <div class="row">
+    <div class="logo"><i style="overflow:hidden"><img src="data:image/jpeg;base64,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" alt="" style="width:100%;height:100%;object-fit:cover"></i><div>عيادات خاطر للأسنان<small>أسنان · المهندسين</small></div></div>
+    <a class="tel" href="tel:+201092266552"><bdi>0109 226 6552</bdi></a>
+  </div>
+</header>
+
+<nav>
+  <div class="w pills">
+    
+    <a class="on" href="#services">الخدمات</a>
+    <a href="#faq">أسئلة شائعة</a>
+    
+  </div>
+</nav>
+
+
+<main class="w">
+  <section class="hero">
+    <div class="split">
+      <div>
+        <p class="hero-name">عيادات خاطر للأسنان · المهندسين</p>
+        <h1>أسعار واضحة، وإجابات على كل سؤال قبل الحجز</h1>
+        <p>كشف، تنظيف، حشو، تقويم، وزراعة. بنشرح كل خطوة قبل ما نبدأ، والسعر مكتوب.</p>
+        <a class="cta" href="https://wa.me/201092266552?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%85%D9%8A%D8%B9%D8%A7%D8%AF%20%D9%81%D9%8A%20%D8%B9%D9%8A%D8%A7%D8%AF%D8%A7%D8%AA%20%D8%AE%D8%A7%D8%B7%D8%B1%20%D9%84%D9%84%D8%A3%D8%B3%D9%86%D8%A7%D9%86">احجز على واتساب</a>
+      </div>
+      <div class="box">
+        <img data-img="img1" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22800%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%232F6FED%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23BBD0FF%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22800%22%20height%3D%22800%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20x%3D%22300%22%20y%3D%22300%22%20width%3D%22200%22%20height%3D%22200%22%20rx%3D%2240%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.14%22%2F%3E%3Cimage%20href%3D%22data%3Aimage%2Fjpeg%3Bbase64%2C%2F9j%2F4AAQSkZJRgABAQAAAQABAAD%2F2wBDAAgGBgcGBQgHBwcJCQgKDBUODAsLDBkSEw8VHhsgHx4bHR0hJTApISMtJB0dKjkqLTEzNjY2ICg7Pzo0PjA1NjP%2F2wBDAQkJCQwLDBgODhgzIh0iMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzP%2FwAARCADIAMgDASIAAhEBAxEB%2F8QAGwABAAIDAQEAAAAAAAAAAAAAAAUGAgMEBwH%2FxABEEAABAwMBBAUIBwUHBQAAAAAAAQIDBAUREgYTITEUQVFhcRUiIzKBkaGxByQzQlJi0SZyweHwJTQ1NkRjklRzdIKy%2F8QAGgEBAAMBAQEAAAAAAAAAAAAAAAECAwQFBv%2FEACoRAAICAQMDBAEEAwAAAAAAAAABAgMRBBIhMUFRExQiIwVCYXGxkaHR%2F9oADAMBAAIRAxEAPwDxwAHYcoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGAAAbJIJoGsWWGSNHeqr2qmfDtGV0JNYABAAAAAAAAAAAAAAAAAAAAAAAAAAAAM9zLuN9o9Hq06upV7E7TOmp3VM%2B6Y7D15cFxnqTuOpamopIKi3V0L1ZySKTgsL05OTs7%2B1FKSm84j1LqPdmyCjop7Sj3zJDVq5%2BhZHebJj7q%2Fh7l9hofUQy2eCF73pPTvfo83KOa7C4znhxRfeceV9XqQ%2BFVX5Y3%2BEZwybqeOXRq0PR2leTsLnB0VssVXXvlZNJieRXrvfual8Vz%2FACOQF3FN5IzwSFfC2ovDqehiTQ5zY4Ejx56Y0ovivP2nJURNp6mSFsrJUY5W7xnJ3encfIZ5aeTewvWN%2BFTUnPCoqL81JK0dHfBVw6Y2yOpZPTS8mcsaez59Sd%2Bbcq15RZYkyJBnLukkfunKsf3VemFXvx1GBsnkzAAAAAAAAAAAAAAAAAAAAABnFG%2BedkUTcve5GtTtVVwhgdFHS1FTP9Xwj2edvFekaM48F1LjBEpYi2Sll4Oqnr663QTU2uZIHcV3b1ZheKI5FTw9pHue%2BR2p71c9eaqqqvvO65Vdwkd0a4P1SRrzXCudw4ZcnrJheHPmR5nVH9WOX4LSfYA6aC31dzqUp6SFZZF7OSJ2qvUhoc1zHKx3NFVFT4KaKcW9ueSuHjJPUmyVwqLTPcJW7ljIlkjjennS4Ts6kK%2BevbO1HT9maN7%2BOYt272ZavyPIlTDnN7FwedoNVZdZZGfZnVqKY1wi49z4AD0jkJNqzV9N0K3W%2FwBG1EfLoTW96p1ud1J2JwQjXNcxzmParXouFReCovYpuZM%2Fok1LxVj3JIuPyovNOtMKKptVvEfVMe172oqa241JjCL38jKC2ya7F3ysmgAGpQAAAAAAAAAAAAAAAAAAHTSVnRd41aeCeN%2BNTZmqqcM4VMKmF4qcwIcVJYZKbTyjdVVHSZ9bYmRMRqNbGzKo1ETgiZ4mkAlLCwhnPLPS9gpIn2B7WMY2Rkyo9UTi7kqKvbz%2BBRb%2FABbjaG4xN5JUP%2BK5%2FiWb6O5%2FT19P2tZJ8VRfmhXtp1%2Fai5f99fkeNpY7NfYvKyd1z3aeLLlsdVbjY6eV%2FKnfKvw1HHs%2FsRE%2BBtXeNavcmpKfONP7y%2FwN2z9VTWbYjpdd9nJK57Y%2BuRc%2Baif8SpXjaSuvMjt9Nu4PuwRuw1PHtXxOeuq6y21VPam%2BX%2Fw0lOuMI71l46Ho7tmrDUR6PJ9N4x8FT2oUbabZd9kclRTuWWjeuMrzjXsX%2BCkDTVU1HMk1NM%2BKRvJ0bsHpdkucO1linpKnRv8ATu50Tv8AVen9c0LOGo0ElZv3R7hSr1CcduH2PNKed1PPra1HcFa5r84ciphUXHUbKyumr5HSzOTi9X4RMIirjOO7gnuND2buR7Hc2qrV9i4MT3VFN78cnnZaWAACxUAAAAAAAAAAAAAAAAAAHXbKB9zuVPRRc5nomfwpzVfdk5C07C0%2B%2Fula9v2jKRyM7lcuMmGqtdVMpmtMN81FkBcmU0VyqIqJz1pWvVrFeuVVE4ZOUzmglpp1p5mLHMxdLmv55LFYtjq25uZNVtfS0nemHv8A3UXl4qRLUV01qU5ExrnOeIo6Po%2Ba%2FwAtTv0Lu%2BjqjndSLlMJksK7F0VTdKqurpZJ1lkV%2B6Z5jWoq9a81%2BBNUEdvov7MotEe6aj3RM5oirjLu9e88xve0VxulTIx8yx07XKjYY%2BCYzjj2qeFB3a3USlU9q4%2FwehJV0VJTWT0iRtmijihm6DogTTG2RzV0J3ZMUrrDH%2FqLYntjPM7JYKm%2BVLmU%2BI42faTP5N%2FVS1u%2Bjqm3XmXGbedqxNx7v5lLtLp6JbLLXktXdZYt0YcFgW72Fn%2But%2F8AyaRt32qtNFb5vJ9RBLVubpj3Kcl7VXsQo14sFdZJPrLNULvUmj9V36L3EtsfYrfd%2BkPrZd49iaUp0XCoi%2Ff%2FAE%2BJutDp64es5uUTP3FspbNqTKqDpuFPDSXCenp6hKmFjlRsqcnIcx9BCSlFNHmNYeGAASQAAAAAAAAAAAAAAAAAACW2dvHkS7MqXNV0LmqyRE56V6070whEgpZXGyLhLoy0JOElJHsEV7slS1Kjp1H4yKiOb7%2BKEBftuIYolp7S7ezLzqPus%2Fd7V%2BB58Dy6vw1MJbpNv9jsnrrJRwlgu%2F0fTukuNxdK9XTPYx6q7irvOXPzKve6F9uvFXTPbyerm%2Fmaq5RTfs7dvI14iqX%2FAGS5ZLj8K9fs4L7D0i52e3bR0kb3%2BdwzFURLxx3L1p3Gd93s9U5yXwkv6LVw9enanyipt2qprJZ6WhszEml0apZpGqia158Otf5HAzbi%2BMk1Omgf%2BVYUwSFR9HtWjvq9dBIz%2FcarV%2FiYRfR5XK701bTRp%2BRHO%2FQRn%2BNw22m356hx1XRcHfRbb0Nxi6JeaRI2P4Od68a%2BKc0%2BJqrtic%2FW7DW%2BjkauI1fzav4XpzTxOluzmz2zzekXWo38n3Wy9fgxOZFXPburkkRlqYlLAzre1Fc72ckQwrhKVmdEmo989DSTSj9%2FX%2FZA1tiulujdLV0UkcbcZk4K3u4keSVzv1xu7WMrajVG1cpGxqNTPbhOakae7T6u37cZ%2FY86e3d8egABqUAAAAAAAAAAAAAAAAAAABPbJ2yku92kp6tiujSBz8I5U45Tr9pS22NUHOXRF4Qc3tRAgmIKCkoaLp1zY%2BTe56LSsdpWT87l5o35nRR22iqdlbrc3RaZ4JE3fpFwxFxw7%2BZi9VBLPbOCypl0K%2BSNtvlxtH9yqVaxeca8WL7Du2WtdJdZ65lWzWkNMsjNLlTjkj7PSQ1dXmpz0SCNZqjTz0NTkneq4T2iy2qe%2BElnBMYzjhp4yTzfpAumnzqWjVe3Dk%2BGTiq9tL3U%2Ba2oZAn%2BzGiL7%2BKmO01rprXdKd9Mz6jURtkY3Uv%2FALJn%2BuZ3W2lslfZ7lcPJb4%2BhtR276W5dfDt6jiVekjBWxrymb7rnJwcirSSPlkWWV75Hrzc9VVV9pgWbZ6htd7vE7H0KwwR0yv3aTuXzkXnn2kPV1Vunj0Ulu6NJqT0nSXScOzCnbC%2BO9wUXx%2FBg6%2BNzZwgvNXZrHT7Q0ln8nyfWY0XfMqHamrx6uXUVG50bbfdKqka%2FeJBIrEd2p%2Boo1cbnhLHGRZS4cs5AAdJiAAAAAAAAAAAAAAAAAAC07A%2F5hk%2F8Z%2FzQqxnHLLA7VFK%2BNeWWOVFx4oY6ir1a5Q8mlU9k1LwXGTVthYPM0eVqFy%2BjZw3jM9Sf1xTvMbJLUW%2FYq8ytZpmjmThLFnHq82qVCOWWKTXE98b%2FAMTHKi%2B8ydVVEmvXUTO1%2BvmRV1ePacvsvjsz8cpm3uOd2OS67J3aruMlxiqNzhtIrvRwNZ8kIWkfT2vZlH1dMs77k77PerH6KPrz2K75EFHNLFq3Ur48phdDlTKdinxz3v0Nc9VRqYblVXSnYnYhdaNKcmujxx%2FBX13tXlFwrHQ33YXfU8KxPtkmN3vNaozx8F%2BBo2dT9kdo%2FwBxPkpV2TSxtexkr2sd6yMcqI7xTrDZpY43sZK9rHes1HKiO8U6yPZ%2FW4J8Zyv7J9f5bmucYLRsB%2FjVVp%2F6V3%2F0hFXKW8zwJ5Qppo4Wu5rSpGmeXNGoRkU0sDtUUr415ZY5UXBnJV1MrdEtTPIzsfK5U9xf233Ozjkr6vwUT02rrKePamOilZHDPPRp0eq0pvI35dwyvw%2Fmeb3OhrbfXzQ1zHpNqXLn58%2Fj6yL1opzyTSyu1yyvkenJXuVV95lNUTVGN9NJLp5bxyux4ZKaXSOh8PPHJNt%2FqdjUADuOcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA%2F%2F9k%3D%22%20x%3D%22320%22%20y%3D%22320%22%20width%3D%22160%22%20height%3D%22160%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%20clip-path%3D%22inset%280%20round%2028%29%22%2F%3E%3C%2Fsvg%3E" alt="العيادة">
+        <div class="in"><b>المواعيد</b><span>السبت - الخميس · من 10:00 ص لـ 9:00 م · الجمعة مغلق</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="prices">
+    <h2>أسعار الخدمات</h2>
+    <p class="sub">أسعار توضيحية، والسعر النهائي بيتأكد في الكشف.</p>
+    
+  </section>
+
+  <div class="duo">
+    <section id="services">
+      <h2>الخدمات</h2>
+      <p class="sub">اللي بنقدمه في العيادة.</p>
+      <div class="grid"><div><b>كشف واستشارة</b><p>فحص كامل وخطة مكتوبة بالسعر.</p></div><div><b>تنظيف وتلميع</b><p>إزالة جير وتلميع في جلسة واحدة.</p></div><div><b>حشو تجميلي</b><p>حشو بلون السن، بدون ألم.</p></div><div><b>علاج جذور</b><p>جلسة أو اتنين، بتخدير موضعي.</p></div><div><b>تقويم</b><p>معدني أو شفاف، بمتابعة منتظمة.</p></div><div><b>زراعة</b><p>غرسة واحدة أو جسر، بخطة ومدة واضحة.</p></div></section>
+
+    <section id="faq">
+      <h2>أسئلة شائعة</h2>
+      <p class="sub">أكتر ٥ أسئلة بتتكرر على واتساب.</p>
+      <div class="faq"><details open><summary>الكشف بياخد قد إيه؟</summary><p>من ٢٠ لـ ٣٠ دقيقة، وبعدها بنبعتلك الخطة والسعر مكتوبين على واتساب.</p></details><details><summary>الزراعة بتوجع؟</summary><p>الجلسة بتتعمل بتخدير موضعي، والألم بعدها بيتحكم فيه بمسكن عادي في أول يومين.</p></details><details><summary>فيه تقسيط؟</summary><p>الخطط الطويلة بتتقسم على الجلسات، وكل جلسة بتتحاسب لوحدها.</p></details><details><summary>فيه مواعيد مسائية؟</summary><p>أيوة، لحد ٩ بالليل.</p></details></div>
+    </section>
+  </div>
+
+  
+
+  <section>
+    <div class="price">
+      <h2>السعر</h2>
+      <p class="price-text">الصفحة بـ٥٠٠٠ جنيه مرة واحدة. الدومين والاستضافة على حسابك أنت، فمفيش اشتراك شهري. ٥٠٪ مقدم والباقي لما الصفحة تطلع. والسورس كود كامل بتاعك خلال ٤٨ ساعة.</p>
+      <a href="https://wa.me/201092266552?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%85%D9%8A%D8%B9%D8%A7%D8%AF%20%D9%81%D9%8A%20%D8%B9%D9%8A%D8%A7%D8%AF%D8%A7%D8%AA%20%D8%AE%D8%A7%D8%B7%D8%B1%20%D9%84%D9%84%D8%A3%D8%B3%D9%86%D8%A7%D9%86">اطلب الصفحة على واتساب</a>
+    </div>
+  </section>
+</main>
+
+<footer class="w">
+  <b>عيادات خاطر للأسنان</b>
+  المهندسين، القاهرة · واتساب <bdi>0109 226 6552</bdi><br>
+  
+  <bdi>©</bdi> <bdi>2027</bdi> · عيادات خاطر للأسنان
+</footer>
+<div class="bar"><a href="https://wa.me/201092266552?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%85%D9%8A%D8%B9%D8%A7%D8%AF%20%D9%81%D9%8A%20%D8%B9%D9%8A%D8%A7%D8%AF%D8%A7%D8%AA%20%D8%AE%D8%A7%D8%B7%D8%B1%20%D9%84%D9%84%D8%A3%D8%B3%D9%86%D8%A7%D9%86">احجز على واتساب</a></div>
+</body>
+</html>

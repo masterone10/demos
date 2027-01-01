@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14100E">
+<title>عيادة د/عزه عصام الشيخ للأطفال · أطفال</title>
+<!--
+  ================= متغيرات القالب ٥ : «غني بالصور» =================
+  1) اسم العيادة ......... نيو سمايل
+  2) المنطقة ............. التجمع الخامس، القاهرة
+  3) الرقم المعروض ....... 0100 000 0000
+  4) رقم الواتساب في اللينكات ... 201000000000
+  5) الألوان ............. :root (--bg --ink --gold --paper)
+  6) الصور (٩ صور) ....... data-img="hero" "g1" "g2" "g3" "s1" "s2" "s3" "s4" "ba1" "ba2"
+     عشان تبدّل صورة: استبدل قيمة src بالكامل (لينك صورة أو مسار ملف عندك).
+  7) كروت الخدمات ........ عناصر .card جوه .cards (صورة + عنوان + سطر)
+  ترتيب الأقسام: صورة كبيرة ← جاليري ← خدمات بالصور ← قبل/بعد ← الفريق ← رأي المرضى ← السعر.
+-->
+<style>
+:root{--bg:#14100E;--ink:#F4EEE5;--muted:#A79E92;--gold:#C9A35B;--paper:#F3EDE4;--line:#2E2721}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Verdana,Tahoma,sans-serif;font-size:14px;line-height:1.8}
+a{color:inherit;text-decoration:none}
+bdi{white-space:nowrap}
+img{max-width:100%;display:block}
+.w{width:min(100% - 28px,1120px);margin-inline:auto}
+header{position:absolute;inset-inline:0;top:0;z-index:5;padding:14px 0}
+header .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.logo{font-size:1rem;letter-spacing:.16em;font-weight:700;color:#fff}
+.logo small{display:block;font-size:.52rem;letter-spacing:.24em;color:rgba(255,255,255,.65);font-weight:400}
+.hwa{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;padding:7px 13px;font-size:.68rem;backdrop-filter:blur(6px)}
+.hero{position:relative;height:74vh;min-height:420px;max-height:620px;overflow:hidden}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.hero .veil{position:absolute;inset:0;background:linear-gradient(to top,rgba(20,16,14,.96) 8%,rgba(20,16,14,.55) 45%,rgba(20,16,14,.35) 100%)}
+.hero .txt{position:absolute;inset-inline:0;bottom:0;padding:0 0 22px}
+.hero .k{font-size:.6rem;letter-spacing:.28em;color:var(--gold);margin:0 0 8px}
+.hero h1{font-size:1.7rem;line-height:1.3;margin:0 0 8px;font-weight:700;letter-spacing:-.02em;max-width:20ch;color:#fff}
+.hero p{margin:0;color:#CFC6BA;font-size:.82rem;max-width:32ch}
+.hero .cta{display:inline-flex;margin-top:14px;background:var(--gold);color:#14100E;border-radius:10px;padding:11px 18px;font-weight:700;font-size:.8rem}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:4px}
+.gal img{height:110px;width:100%;object-fit:cover}
+section{padding-top:28px}
+h2{font-size:1.15rem;margin:0 0 3px;font-weight:700;letter-spacing:-.02em}
+.hero-name{font-size:.78rem;letter-spacing:.16em;color:var(--gold);margin:0 0 6px;font-weight:700}
+.sub{font-size:.72rem;color:var(--muted);margin:0 0 14px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.card{background:#1B1613;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.card img{height:104px;width:100%;object-fit:cover}
+.card .b{padding:9px 10px 11px}
+.card b{display:block;font-size:.82rem;margin-bottom:2px}
+.card span{font-size:.68rem;color:var(--muted);line-height:1.6;display:block}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:6px;position:relative}
+.pair figure{margin:0;position:relative;border-radius:10px;overflow:hidden}
+.pair img{height:170px;width:100%;object-fit:cover}
+.pair figcaption{position:absolute;bottom:6px;inset-inline-start:6px;background:rgba(20,16,14,.82);color:#fff;font-size:.62rem;padding:3px 8px;border-radius:6px}
+.team{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.team figure{margin:0;position:relative;border-radius:10px;overflow:hidden}
+.team img{height:180px;width:100%;object-fit:cover;object-position:50% 25%}
+.team figcaption{position:absolute;inset-inline:0;bottom:0;padding:20px 10px 9px;background:linear-gradient(to top,rgba(20,16,14,.9),transparent);font-size:.7rem}
+.team figcaption b{display:block;font-size:.8rem}
+.rev{background:#1B1613;border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:26px}
+.rev .q{font-size:.84rem;color:#E4DBCF;margin:0 0 8px}
+.rev .q b{color:var(--gold);font-size:.66rem;display:block;margin-top:6px;font-weight:400}
+.price{background:var(--paper);color:#221C16;border-radius:12px;padding:18px 15px;margin-top:26px}
+.price h2{font-size:.64rem;letter-spacing:.2em;color:#8A6F35;font-weight:700;margin:0 0 8px}
+.price-text{margin:0;font-size:.84rem;line-height:1.95;color:#2A221A}
+.price a{display:inline-flex;margin-top:12px;background:#221C16;color:var(--paper);border-radius:9px;padding:10px 16px;font-size:.78rem;font-weight:700}
+footer{padding:22px 0 92px;color:#8A8279;font-size:.68rem;line-height:1.9}
+footer b{color:var(--ink);display:block;font-size:.78rem;margin-bottom:3px}
+.bar{position:fixed;inset-inline:0;bottom:0;background:rgba(20,16,14,.96);border-top:1px solid var(--line);padding:9px 14px calc(9px + env(safe-area-inset-bottom));z-index:20}
+.bar a{display:flex;justify-content:center;background:var(--gold);color:#14100E;border-radius:10px;padding:12px;font-weight:700;font-size:.86rem}
+@media(min-width:760px){
+ .hero{height:520px}
+ .hero h1{font-size:2.6rem;max-width:22ch}
+ .gal{grid-template-columns:repeat(3,1fr);gap:6px}
+ .gal img{height:200px}
+ .cards{grid-template-columns:repeat(4,1fr)}
+ .card img{height:150px}
+ .pair img{height:300px}
+ .team{grid-template-columns:repeat(2,1fr)}
+ .team img{height:300px}
+ .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ footer{padding-bottom:40px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="w row">
+    <div class="logo">عيادة د/عزه عصام الشيخ للأطفال<small>أطفال · المهندسين</small></div>
+    <a class="hwa" href="https://wa.me/201027501908?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%85%D9%8A%D8%B9%D8%A7%D8%AF%20%D9%81%D9%8A%20%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%AF/%D8%B9%D8%B2%D9%87%20%D8%B9%D8%B5%D8%A7%D9%85%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%84%D9%84%D8%A3%D8%B7%D9%81%D8%A7%D9%84">واتساب</a>
+  </div>
+</header>
+
+<div class="hero">
+  <img data-img="hero" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22800%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%232A2320%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2314100E%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22800%22%20height%3D%22800%22%20fill%3D%22url%28%23g%29%22%2F%3E%3C%2Fsvg%3E" alt="عيادة أسنان">
+  <div class="veil"></div>
+  <div class="txt w">
+    <p class="k">عيادة د/عزه عصام الشيخ للأطفال · المهندسين</p>
+    <h1>عيادة بتصميم هادي، وعلاج من غير رهبة</h1>
+    <p>كشف، متابعة نمو وتطعيمات، حساسية، واستشارة تغذية. بنشرح للأهل كل خطوة.</p>
+    <a class="cta" href="https://wa.me/201027501908?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%85%D9%8A%D8%B9%D8%A7%D8%AF%20%D9%81%D9%8A%20%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%AF/%D8%B9%D8%B2%D9%87%20%D8%B9%D8%B5%D8%A7%D9%85%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%84%D9%84%D8%A3%D8%B7%D9%81%D8%A7%D9%84">احجز على واتساب</a>
+  </div>
+</div>
+
+
+
+<main class="w">
+  <section>
+    <h2>الخدمات</h2>
+    <p class="sub">أطفال · الخدمات الأساسية.</p>
+    <div class="cards"><div class="card"><div class="b"><b>كشف واستشارة</b><span>فحص كامل وخطة مكتوبة.</span></div></div><div class="card"><div class="b"><b>متابعة نمو وتطعيمات</b><span>متابعة دورية بجدول واضح.</span></div></div><div class="card"><div class="b"><b>حساسية أطفال</b><span>فحص وخطة تجنب وعلاج.</span></div></div><div class="card"><div class="b"><b>استشارة تغذية</b><span>خطة تغذية مناسبة للسن.</span></div></div></section>
+
+  
+
+  
+
+  
+
+  <div class="price">
+    <h2>السعر</h2>
+    <p class="price-text">الصفحة بـ٥٠٠٠ جنيه مرة واحدة. الدومين والاستضافة على حسابك أنت، فمفيش اشتراك شهري. ٥٠٪ مقدم والباقي لما الصفحة تطلع. والسورس كود كامل بتاعك خلال ٤٨ ساعة.</p>
+    <a href="https://wa.me/201027501908?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%85%D9%8A%D8%B9%D8%A7%D8%AF%20%D9%81%D9%8A%20%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%AF/%D8%B9%D8%B2%D9%87%20%D8%B9%D8%B5%D8%A7%D9%85%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%84%D9%84%D8%A3%D8%B7%D9%81%D8%A7%D9%84">اطلب الصفحة على واتساب</a>
+  </div>
+
+  <footer>
+    <b>عيادة د/عزه عصام الشيخ للأطفال</b>
+    المهندسين، القاهرة · واتساب <bdi>0102 750 1908</bdi><br>
+    
+    <bdi>©</bdi> <bdi>2027</bdi> · عيادة د/عزه عصام الشيخ للأطفال
+  </footer>
+</main>
+<div class="bar"><a href="https://wa.me/201027501908?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%85%D9%8A%D8%B9%D8%A7%D8%AF%20%D9%81%D9%8A%20%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%AF/%D8%B9%D8%B2%D9%87%20%D8%B9%D8%B5%D8%A7%D9%85%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%84%D9%84%D8%A3%D8%B7%D9%81%D8%A7%D9%84">احجز على واتساب</a></div>
+</body>
+</html>

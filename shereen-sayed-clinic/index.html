@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FAF7F2">
+<title>عيادة جوالر - د. شيرين سيد · جلدية وتجميل</title>
+<!--
+  ================= متغيرات القالب ١ : «بطاقة تعريف» =================
+  بدّل القيم دي في الملف كله (Find & Replace):
+  1) اسم العيادة ......... سمايل لاين
+  2) التخصص .............. تقويم وتجميل الأسنان
+  3) المنطقة ............. المعادي، القاهرة
+  4) الرقم المعروض ....... 0100 000 0000
+  5) رقم الواتساب في اللينكات ... 201000000000
+  6) الألوان ............. في :root تحت (--bg --ink --accent --line)
+  7) الخط ................ في body (font-family)
+  القالب ده بدون صور خالص، فمش محتاج تبدّل صور.
+  باند السعر موجود مرة واحدة في <p class="price-text">.
+-->
+<style>
+:root{--bg:#FAF7F2;--ink:#1B1A18;--muted:#6F6A62;--accent:#B4552D;--line:#E4DCCE;--card:#FFFDF9}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-sans-serif,"Segoe UI",Tahoma,sans-serif;font-size:15px;line-height:1.75;font-weight:400}
+a{color:inherit;text-decoration:none}
+bdi{white-space:nowrap}
+img{max-width:100%;display:block}
+.wrap{width:min(100% - 28px,560px);margin:0 auto;padding:16px 0 104px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 20px 22px;box-shadow:0 18px 40px -34px rgba(27,26,24,.5)}
+.mono{width:62px;height:62px;border-radius:50%;border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-size:25px;font-weight:300;margin:0 auto 16px}
+h1{font-size:1.62rem;font-weight:500;letter-spacing:-.015em;margin:0 0 6px;text-align:center;line-height:1.35}
+.tag{text-align:center;color:var(--muted);font-size:.85rem;margin:0}
+.demo{display:inline-block;font-size:.62rem;letter-spacing:.16em;color:var(--accent);border:1px solid var(--line);border-radius:999px;padding:3px 10px;margin:14px auto 0;text-align:center}
+.center{text-align:center}
+hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+.k{font-size:.68rem;letter-spacing:.14em;color:var(--muted);margin:0 0 10px}
+.svc{display:flex;flex-wrap:wrap;gap:6px 0;padding:0;margin:0;list-style:none;font-size:.92rem}
+.svc li{display:flex;align-items:center;gap:8px;width:50%}
+.svc li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent);flex:0 0 auto}
+.hours{width:100%;border-collapse:collapse;font-size:.9rem}
+.hours td{padding:7px 0;border-bottom:1px solid var(--line)}
+.hours tr:last-child td{border-bottom:0}
+.hours td:last-child{text-align:left;color:var(--muted);font-variant-numeric:tabular-nums}
+.addr{margin:12px 0 0;color:var(--muted);font-size:.86rem}
+.cta{display:grid;gap:8px;margin-top:18px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 16px;border-radius:12px;font-size:.94rem;font-weight:600}
+.btn-1{background:var(--accent);color:#fff}
+.btn-2{border:1px solid var(--line);color:var(--ink)}
+.price{border:1px dashed var(--line);border-radius:14px;padding:16px 14px;margin:0 0 18px;background:#FFF9F1}
+.price h2{font-size:.78rem;letter-spacing:.1em;color:var(--accent);margin:0 0 8px;font-weight:600}
+.price-text{margin:0;font-size:.86rem;line-height:1.85;color:#3A3630}
+.foot{text-align:center;color:var(--muted);font-size:.7rem;line-height:1.8;padding:18px 6px 0}
+.bar{position:fixed;inset-inline:0;bottom:0;background:rgba(250,247,242,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.bar a{display:flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;border-radius:12px;padding:13px;font-weight:600;font-size:.92rem}
+@media(min-width:760px){.wrap{padding-top:48px;max-width:600px}.card{padding:40px 36px 32px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <div class="mono" style="overflow:hidden;padding:0"><img src="data:image/jpeg;base64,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" alt="" style="width:100%;height:100%;object-fit:cover"></div>
+    <h1>عيادة جوالر - د. شيرين سيد</h1>
+    <p class="tag">جلدية وتجميل · المعادى</p>
+    
+    <hr>
+    <p class="k">الخدمات</p>
+    <ul class="svc"><li>كشف واستشارة</li><li>حب الشباب</li><li>تساقط الشعر</li><li>جلسات ليزر</li><li>تفتيح وتوحيد اللون</li><li>استشارة عن بعد</li></ul>
+    <hr>
+    <p class="k">المواعيد</p>
+    <table class="hours">
+      <tr><td>السبت - الخميس</td><td>من 10:00 ص لـ 9:00 م</td></tr>
+      <tr><td>الجمعة</td><td>مغلق</td></tr>
+      <tr><td>الاستشارات أونلاين</td><td>من 7:00 م لـ 9:00 م</td></tr>
+    </table>
+    <p class="addr">المعادى، القاهرة</p>
+    <div class="cta">
+      <a class="btn btn-1" href="https://wa.me/201110282351?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%85%D9%8A%D8%B9%D8%A7%D8%AF%20%D9%81%D9%8A%20%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%AC%D9%88%D8%A7%D9%84%D8%B1%20-%20%D8%AF.%20%D8%B4%D9%8A%D8%B1%D9%8A%D9%86%20%D8%B3%D9%8A%D8%AF">احجز على واتساب</a>
+      <a class="btn btn-2" href="tel:+201110282351">اتصل: <bdi>0111 028 2351</bdi></a>
+    </div>
+    <hr>
+    <div class="price">
+      <h2>السعر</h2>
+      <p class="price-text">الصفحة بـ٥٠٠٠ جنيه مرة واحدة. الدومين والاستضافة على حسابك أنت، فمفيش اشتراك شهري. ٥٠٪ مقدم والباقي لما الصفحة تطلع. والسورس كود كامل بتاعك خلال ٤٨ ساعة.</p>
+    </div>
+    <div class="center"><a class="btn btn-1" href="https://wa.me/201110282351?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%85%D9%8A%D8%B9%D8%A7%D8%AF%20%D9%81%D9%8A%20%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%AC%D9%88%D8%A7%D9%84%D8%B1%20-%20%D8%AF.%20%D8%B4%D9%8A%D8%B1%D9%8A%D9%86%20%D8%B3%D9%8A%D8%AF" style="display:inline-flex;padding:11px 22px">اطلب الصفحة على واتساب</a></div>
+  </div>
+  <p class="foot">عيادة جوالر - د. شيرين سيد · المعادى، القاهرة · <bdi>0111 028 2351</bdi><br><bdi>©</bdi> <bdi>2027</bdi></p>
+</div>
+<div class="bar"><a href="https://wa.me/201110282351?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%85%D9%8A%D8%B9%D8%A7%D8%AF%20%D9%81%D9%8A%20%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%AC%D9%88%D8%A7%D9%84%D8%B1%20-%20%D8%AF.%20%D8%B4%D9%8A%D8%B1%D9%8A%D9%86%20%D8%B3%D9%8A%D8%AF">احجز على واتساب</a></div>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FAF7F2">
+<title>د. محمد هشام سليمان · أطفال (جراحة أطفال)</title>
+<!--
+  ================= متغيرات القالب ١ : «بطاقة تعريف» =================
+  بدّل القيم دي في الملف كله (Find & Replace):
+  1) اسم العيادة ......... سمايل لاين
+  2) التخصص .............. تقويم وتجميل الأسنان
+  3) المنطقة ............. المعادي، القاهرة
+  4) الرقم المعروض ....... 0100 000 0000
+  5) رقم الواتساب في اللينكات ... 201000000000
+  6) الألوان ............. في :root تحت (--bg --ink --accent --line)
+  7) الخط ................ في body (font-family)
+  القالب ده بدون صور خالص، فمش محتاج تبدّل صور.
+  باند السعر موجود مرة واحدة في <p class="price-text">.
+-->
+<style>
+:root{--bg:#FAF7F2;--ink:#1B1A18;--muted:#6F6A62;--accent:#B4552D;--line:#E4DCCE;--card:#FFFDF9}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-sans-serif,"Segoe UI",Tahoma,sans-serif;font-size:15px;line-height:1.75;font-weight:400}
+a{color:inherit;text-decoration:none}
+bdi{white-space:nowrap}
+img{max-width:100%;display:block}
+.wrap{width:min(100% - 28px,560px);margin:0 auto;padding:16px 0 104px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 20px 22px;box-shadow:0 18px 40px -34px rgba(27,26,24,.5)}
+.mono{width:62px;height:62px;border-radius:50%;border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-size:25px;font-weight:300;margin:0 auto 16px}
+h1{font-size:1.62rem;font-weight:500;letter-spacing:-.015em;margin:0 0 6px;text-align:center;line-height:1.35}
+.tag{text-align:center;color:var(--muted);font-size:.85rem;margin:0}
+.demo{display:inline-block;font-size:.62rem;letter-spacing:.16em;color:var(--accent);border:1px solid var(--line);border-radius:999px;padding:3px 10px;margin:14px auto 0;text-align:center}
+.center{text-align:center}
+hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+.k{font-size:.68rem;letter-spacing:.14em;color:var(--muted);margin:0 0 10px}
+.svc{display:flex;flex-wrap:wrap;gap:6px 0;padding:0;margin:0;list-style:none;font-size:.92rem}
+.svc li{display:flex;align-items:center;gap:8px;width:50%}
+.svc li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent);flex:0 0 auto}
+.hours{width:100%;border-collapse:collapse;font-size:.9rem}
+.hours td{padding:7px 0;border-bottom:1px solid var(--line)}
+.hours tr:last-child td{border-bottom:0}
+.hours td:last-child{text-align:left;color:var(--muted);font-variant-numeric:tabular-nums}
+.addr{margin:12px 0 0;color:var(--muted);font-size:.86rem}
+.cta{display:grid;gap:8px;margin-top:18px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 16px;border-radius:12px;font-size:.94rem;font-weight:600}
+.btn-1{background:var(--accent);color:#fff}
+.btn-2{border:1px solid var(--line);color:var(--ink)}
+.price{border:1px dashed var(--line);border-radius:14px;padding:16px 14px;margin:0 0 18px;background:#FFF9F1}
+.price h2{font-size:.78rem;letter-spacing:.1em;color:var(--accent);margin:0 0 8px;font-weight:600}
+.price-text{margin:0;font-size:.86rem;line-height:1.85;color:#3A3630}
+.foot{text-align:center;color:var(--muted);font-size:.7rem;line-height:1.8;padding:18px 6px 0}
+.bar{position:fixed;inset-inline:0;bottom:0;background:rgba(250,247,242,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.bar a{display:flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;border-radius:12px;padding:13px;font-weight:600;font-size:.92rem}
+@media(min-width:760px){.wrap{padding-top:48px;max-width:600px}.card{padding:40px 36px 32px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <div class="mono">س</div>
+    <h1>د. محمد هشام سليمان</h1>
+    <p class="tag">أطفال (جراحة أطفال) · مصر الجديدة</p>
+    
+    <hr>
+    <p class="k">الخدمات</p>
+    <ul class="svc"><li>كشف واستشارة</li><li>متابعة نمو وتطعيمات</li><li>حساسية أطفال</li><li>استشارة تغذية</li><li>نزلات برد ومتكررة</li><li>استشارة عن بعد</li></ul>
+    <hr>
+    <p class="k">المواعيد</p>
+    <table class="hours">
+      <tr><td>السبت - الخميس</td><td>من 10:00 ص لـ 9:00 م</td></tr>
+      <tr><td>الجمعة</td><td>مغلق</td></tr>
+      <tr><td>الاستشارات أونلاين</td><td>من 7:00 م لـ 9:00 م</td></tr>
+    </table>
+    <p class="addr">مصر الجديدة، القاهرة</p>
+    <div class="cta">
+      <a class="btn btn-1" href="https://wa.me/201275074645?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%85%D9%8A%D8%B9%D8%A7%D8%AF%20%D9%81%D9%8A%20%D8%AF.%20%D9%85%D8%AD%D9%85%D8%AF%20%D9%87%D8%B4%D8%A7%D9%85%20%D8%B3%D9%84%D9%8A%D9%85%D8%A7%D9%86">احجز على واتساب</a>
+      <a class="btn btn-2" href="tel:+201275074645">اتصل: <bdi>0127 507 4645</bdi></a>
+    </div>
+    <hr>
+    <div class="price">
+      <h2>السعر</h2>
+      <p class="price-text">الصفحة بـ٥٠٠٠ جنيه مرة واحدة. الدومين والاستضافة على حسابك أنت، فمفيش اشتراك شهري. ٥٠٪ مقدم والباقي لما الصفحة تطلع. والسورس كود كامل بتاعك خلال ٤٨ ساعة.</p>
+    </div>
+    <div class="center"><a class="btn btn-1" href="https://wa.me/201275074645?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%85%D9%8A%D8%B9%D8%A7%D8%AF%20%D9%81%D9%8A%20%D8%AF.%20%D9%85%D8%AD%D9%85%D8%AF%20%D9%87%D8%B4%D8%A7%D9%85%20%D8%B3%D9%84%D9%8A%D9%85%D8%A7%D9%86" style="display:inline-flex;padding:11px 22px">اطلب الصفحة على واتساب</a></div>
+  </div>
+  <p class="foot">د. محمد هشام سليمان · مصر الجديدة، القاهرة · <bdi>0127 507 4645</bdi><br><bdi>©</bdi> <bdi>2027</bdi></p>
+</div>
+<div class="bar"><a href="https://wa.me/201275074645?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%85%D9%8A%D8%B9%D8%A7%D8%AF%20%D9%81%D9%8A%20%D8%AF.%20%D9%85%D8%AD%D9%85%D8%AF%20%D9%87%D8%B4%D8%A7%D9%85%20%D8%B3%D9%84%D9%8A%D9%85%D8%A7%D9%86">احجز على واتساب</a></div>
+</body>
+</html>

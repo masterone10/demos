@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10233A">
+<title>د. نرمين جمال الدين · أطفال</title>
+<!--
+  ================= متغيرات القالب ٢ : «الخدمات الأول» =================
+  1) اسم العيادة ......... وايت بيرل
+  2) المنطقة ............. مدينة نصر، القاهرة
+  3) الرقم المعروض ....... 0100 000 0000
+  4) رقم الواتساب في اللينكات ... 201000000000
+  5) الألوان ............. :root (--navy --sand --gold --paper)
+  6) الصور ............... ابحث عن data-img="ba1" و data-img="ba2" و data-img="doc" واستبدل src
+  7) نصوص الخدمات ........ أول 6 عناصر <article class="s"> (العنوان + سطر الوصف)
+  ترتيب الأقسام: خدمات ← إزاي بنشتغل ← قبل/بعد ← الطبيب ← رأي المرضى ← السعر.
+-->
+<style>
+:root{--navy:#10233A;--navy2:#1B3A5C;--sand:#E8DCC8;--gold:#C9A227;--paper:#F7F4EE;--ink:#13212F;--muted:#5C6873;--line:#DDD5C6}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Tahoma,"Noto Kufi Arabic","Segoe UI",sans-serif;font-size:15px;line-height:1.8}
+a{color:inherit;text-decoration:none}
+bdi{white-space:nowrap}
+img{max-width:100%;display:block}
+.w{width:min(100% - 32px,1100px);margin-inline:auto}
+.top{background:var(--navy);color:#fff;padding:14px 0 0}
+.top .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;letter-spacing:.02em}
+.brand i{width:9px;height:9px;background:var(--gold);display:block;transform:rotate(45deg)}
+.brand small{display:block;font-weight:400;font-size:.62rem;color:#A9B8C8;letter-spacing:.04em}
+.top .wa{background:var(--gold);color:#10233A;border-radius:8px;padding:8px 12px;font-size:.78rem;font-weight:700}
+.notice{background:#0A1A2B;color:#93A6B8;font-size:.68rem;text-align:center;padding:7px 12px;margin-top:12px;letter-spacing:.02em}
+.lead{padding:26px 0 4px}
+.lead p.k{font-size:.66rem;letter-spacing:.22em;color:var(--gold);margin:0 0 8px;font-weight:700}
+.lead h1{font-size:1.55rem;line-height:1.35;margin:0;font-weight:800;letter-spacing:-.01em;max-width:22ch}
+.lead .sub{color:var(--muted);font-size:.88rem;margin:10px 0 0;max-width:34ch}
+.grid{display:grid;grid-template-columns:1fr;gap:10px;padding:18px 0 6px}
+.s{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 14px 12px;position:relative}
+.s b{display:block;font-size:.68rem;color:var(--gold);letter-spacing:.1em;margin-bottom:6px}
+.s h2{font-size:1rem;margin:0 0 4px;font-weight:700}
+.s p{margin:0;font-size:.8rem;color:var(--muted);line-height:1.7}
+.steps{background:var(--navy);color:#fff;margin-top:26px;padding:26px 0}
+.steps h2{font-size:1.15rem;margin:0 0 14px;font-weight:800}
+.steps ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.steps li{display:flex;gap:12px;align-items:flex-start;font-size:.86rem;color:#C7D3DE}
+.steps li span{flex:0 0 26px;height:26px;border:1px solid #3C5A78;border-radius:50%;display:grid;place-items:center;font-size:.72rem;color:var(--gold)}
+.steps li b{color:#fff;display:block;font-size:.9rem}
+.ba{padding:26px 0 6px}
+.ba h2{font-size:1.15rem;margin:0 0 4px;font-weight:800}
+.ba .note{font-size:.72rem;color:var(--muted);margin:0 0 12px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pair figure{margin:0;position:relative;border-radius:12px;overflow:hidden;background:#E3DACA}
+.pair img{width:100%;height:150px;object-fit:cover}
+.pair figcaption{position:absolute;inset-inline-start:8px;top:8px;background:rgba(16,35,58,.85);color:#fff;font-size:.66rem;padding:3px 8px;border-radius:6px}
+.doc{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin:22px 0 0}
+.doc img{width:74px;height:74px;border-radius:10px;object-fit:cover;flex:0 0 auto}
+.doc b{display:block;font-size:.92rem}
+.doc span{font-size:.76rem;color:var(--muted)}
+.rev{padding:26px 0 6px}
+.rev h2{font-size:1.15rem;margin:0 0 12px;font-weight:800}
+.rev .item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px;margin-bottom:8px}
+.stars{color:var(--gold);font-size:.8rem;letter-spacing:.1em;margin:0 0 6px}
+.rev p{margin:0;font-size:.82rem;color:#37424E;line-height:1.75}
+.rev small{display:block;margin-top:7px;color:var(--muted);font-size:.72rem}
+.price{background:var(--sand);border-radius:14px;padding:20px 16px;margin:24px 0 0}
+.price h2{font-size:.72rem;letter-spacing:.18em;margin:0 0 8px;color:#6B5A2E;font-weight:700}
+.price-text{margin:0;font-size:.9rem;line-height:1.9;color:#26221A;font-weight:700}
+.price a{display:inline-flex;margin-top:12px;background:var(--navy);color:#fff;border-radius:9px;padding:10px 16px;font-size:.82rem;font-weight:700}
+footer{background:var(--navy);color:#93A6B8;margin-top:26px;padding:22px 0 90px;font-size:.74rem;line-height:1.9}
+footer b{color:#fff;display:block;font-size:.86rem;margin-bottom:4px}
+.bar{position:fixed;inset-inline:0;bottom:0;background:var(--navy);padding:9px 14px calc(9px + env(safe-area-inset-bottom));z-index:20}
+.bar a{display:flex;justify-content:center;background:var(--gold);color:#10233A;border-radius:10px;padding:12px;font-weight:800;font-size:.9rem}
+@media(min-width:760px){
+ .lead h1{font-size:2.3rem;max-width:26ch}
+ .grid{grid-template-columns:repeat(3,1fr);gap:12px;padding-top:26px}
+ .steps ol{grid-template-columns:repeat(3,1fr);gap:18px}
+ .steps li{flex-direction:column;gap:8px}
+ .pair img{height:260px}
+ .rev .wrap2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ footer{padding-bottom:40px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="w row">
+    <div class="brand"><i></i><div><b>د. نرمين جمال الدين</b><small>أطفال · المعادى</small></div></div>
+    <a class="wa" href="https://wa.me/201117940047?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%85%D9%8A%D8%B9%D8%A7%D8%AF%20%D9%81%D9%8A%20%D8%AF.%20%D9%86%D8%B1%D9%85%D9%8A%D9%86%20%D8%AC%D9%85%D8%A7%D9%84%20%D8%A7%D9%84%D8%AF%D9%8A%D9%86">واتساب</a>
+  </div>
+  
+</header>
+
+<main>
+  <section class="w lead">
+    <p class="k">د. نرمين جمال الدين · المعادى</p>
+    <h1>كشف أطفال بميعاد مش مستعجل، وشرح واضح للأهل</h1>
+    <p class="sub">كشف، متابعة نمو وتطعيمات، حساسية، واستشارة تغذية. بنشرح للأهل كل خطوة.</p>
+  </section>
+
+  <section class="w grid"><article class="s"><b>01</b><h2>كشف واستشارة</h2><p>فحص كامل وخطة مكتوبة.</p></article><article class="s"><b>02</b><h2>متابعة نمو وتطعيمات</h2><p>متابعة دورية بجدول واضح.</p></article><article class="s"><b>03</b><h2>حساسية أطفال</h2><p>فحص وخطة تجنب وعلاج.</p></article><article class="s"><b>04</b><h2>استشارة تغذية</h2><p>خطة تغذية مناسبة للسن.</p></article><article class="s"><b>05</b><h2>نزلات برد ومتكررة</h2><p>متابعة الحالات المتكررة.</p></article><article class="s"><b>06</b><h2>استشارة عن بعد</h2><p>متابعة على واتساب بين الزيارات.</p></article></section>
+
+  <section class="steps">
+    <div class="w">
+      <h2>إزاي بنشتغل</h2>
+      <ol>
+        <li><span>١</span><div><b>تبعت رسالة واتساب</b>تختار اليوم اللي يناسبك من المواعيد المتاحة.</div></li>
+        <li><span>٢</span><div><b>كشف واستشارة</b>دكتور يفحص ويشرح الخيارات والسعر قبل أي حاجة.</div></li>
+        <li><span>٣</span><div><b>الخطة والتنفيذ</b>بنقسم العلاج على جلسات، وكل جلسة بسعرها المكتوب.</div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="w ba">
+    
+    </section>
+
+  
+
+  <section class="w">
+    <div class="price">
+      <h2>السعر</h2>
+      <p class="price-text">الصفحة بـ٥٠٠٠ جنيه مرة واحدة. الدومين والاستضافة على حسابك أنت، فمفيش اشتراك شهري. ٥٠٪ مقدم والباقي لما الصفحة تطلع. والسورس كود كامل بتاعك خلال ٤٨ ساعة.</p>
+      <a href="https://wa.me/201117940047?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%85%D9%8A%D8%B9%D8%A7%D8%AF%20%D9%81%D9%8A%20%D8%AF.%20%D9%86%D8%B1%D9%85%D9%8A%D9%86%20%D8%AC%D9%85%D8%A7%D9%84%20%D8%A7%D9%84%D8%AF%D9%8A%D9%86">اطلب الصفحة على واتساب</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="w">
+    <b>د. نرمين جمال الدين</b>
+    المعادى، القاهرة · واتساب: <bdi>0111 794 0047</bdi><br>
+    
+    <bdi>©</bdi> <bdi>2027</bdi> · د. نرمين جمال الدين
+  </div>
+</footer>
+<div class="bar"><a href="https://wa.me/201117940047?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%85%D9%8A%D8%B9%D8%A7%D8%AF%20%D9%81%D9%8A%20%D8%AF.%20%D9%86%D8%B1%D9%85%D9%8A%D9%86%20%D8%AC%D9%85%D8%A7%D9%84%20%D8%A7%D9%84%D8%AF%D9%8A%D9%86">احجز على واتساب</a></div>
+</body>
+</html>
