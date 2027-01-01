@@ -158,6 +158,13 @@ footer .copy{margin-top:14px;font-size:.74rem;color:#7A8F8B}
   .band{padding:44px 40px}
   .fab{inset-inline:auto;inset-inline-end:26px;bottom:26px;padding:14px 22px;border-radius:999px}
 }
+/* price */
+.price{padding-block:44px 0}
+.price-card{background:linear-gradient(150deg,#F1FAF7,#E4F5F0);border:1px solid #CDE9E2;border-radius:22px;padding:24px 20px;text-align:center}
+.price-badge{display:inline-block;background:var(--teal);color:#fff;font-size:.72rem;font-weight:800;border-radius:999px;padding:5px 12px;margin-bottom:12px;letter-spacing:.3px}
+.price-text{font-size:1.02rem;font-weight:800;color:var(--ink);line-height:2.1;max-width:32em;margin:0 auto}
+.price .btn{margin-top:18px}
+@media(min-width:900px){.price{padding-block:64px 0}.price-card{padding:40px 32px}.price-text{font-size:1.15rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.fab{transition:none}}
 </style>
 </head>
@@ -345,6 +352,18 @@ footer .copy{margin-top:14px;font-size:.74rem;color:#7A8F8B}
         <a class="btn" href="https://wa.me/201000000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%85%D9%8A%D8%B9%D8%A7%D8%AF%20%D9%81%D9%8A%20%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%AF%D9%8A%D9%85%D9%88%20%28%D9%86%D9%85%D9%88%D8%B0%D8%AC%20%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%29" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.94.55 3.75 1.5 5.29L2 22l5.03-1.65a9.8 9.8 0 0 0 5.01 1.37c5.43 0 9.84-4.4 9.84-9.84C21.88 6.4 17.47 2 12.04 2Zm0 17.96a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.06 1 .99-2.99-.2-.31a8.1 8.1 0 0 1-1.25-4.32 8.16 8.16 0 0 1 8.16-8.15c2.18 0 4.22.85 5.76 2.39a8.1 8.1 0 0 1 2.39 5.77 8.17 8.17 0 0 1-8.16 8.15Z"/><path d="M16.5 14.1c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.56.12-.17.25-.65.8-.8.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.24-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.5.11-.11.25-.29.37-.44.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.4-.42-.56-.42h-.48c-.16 0-.42.06-.64.31-.22.25-.85.83-.85 2.02s.87 2.34 1 2.5c.12.17 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg>
           احجز على واتساب
+        </a>
+      </div>
+    </div>
+  </section>
+  <section class="price" id="price">
+    <div class="wrap">
+      <div class="price-card">
+        <span class="price-badge">عرض الصفحة الواحدة</span>
+        <p class="price-text">الصفحة بـ٥٠٠٠ جنيه مرة واحدة. الدومين والاستضافة على حسابك أنت، فمفيش اشتراك شهري. ٥٠٪ مقدم والباقي لما الصفحة تطلع. والسورس كود كامل بتاعك خلال ٤٨ ساعة.</p>
+        <a class="btn btn-wa" href="https://wa.me/201000000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%85%D9%8A%D8%B9%D8%A7%D8%AF%20%D9%81%D9%8A%20%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%AF%D9%8A%D9%85%D9%88%20%28%D9%86%D9%85%D9%88%D8%B0%D8%AC%20%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%29" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.94.55 3.75 1.5 5.29L2 22l5.03-1.65a9.8 9.8 0 0 0 5.01 1.37c5.43 0 9.84-4.4 9.84-9.84C21.88 6.4 17.47 2 12.04 2Zm0 17.96a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.06 1 .99-2.99-.2-.31a8.1 8.1 0 0 1-1.25-4.32 8.16 8.16 0 0 1 8.16-8.15c2.18 0 4.22.85 5.76 2.39a8.1 8.1 0 0 1 2.39 5.77 8.17 8.17 0 0 1-8.16 8.15Z"/><path d="M16.5 14.1c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.56.12-.17.25-.65.8-.8.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.24-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.5.11-.11.25-.29.37-.44.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.4-.42-.56-.42h-.48c-.16 0-.42.06-.64.31-.22.25-.85.83-.85 2.02s.87 2.34 1 2.5c.12.17 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg>
+          اطلب الصفحة على واتساب
         </a>
       </div>
     </div>
