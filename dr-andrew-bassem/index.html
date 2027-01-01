@@ -3,81 +3,88 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0B0B12">
+<meta name="theme-color" content="#F6F1E7">
 <title>عيادة منقريوس للأسنان · أسنان</title>
 <!--
-  ================= متغيرات القالب ٤ : «الحجز الأول» =================
-  1) اسم العيادة ......... برايت ون
-  2) المنطقة ............. مصر الجديدة، القاهرة
-  3) الرقم المعروض ....... 0100 000 0000
-  4) رقم الواتساب في اللينكات ... 201000000000
-  5) الألوان ............. :root (--bg --surface --violet --lime)
-  6) الصور ............... data-img="img1" (صورة الأجهزة)
-  7) أسعار الاستشارة ..... صفوف <tr> جوه جدول .prices
-  ترتيب الأقسام: الحجز ← أسعار الاستشارة ← الخدمات ← ليه إحنا ← رأي المرضى ← السعر.
+  ================= متغيرات القالب ٣ : «الطبيب الأول» =================
+  1) اسم الدكتور ......... د. مروان الشاذلي
+  2) اسم العيادة ......... عيادة الشاذلي للأسنان
+  3) المنطقة ............. الزمالك، القاهرة
+  4) الرقم المعروض ....... 0100 000 0000
+  5) رقم الواتساب في اللينكات ... 201000000000
+  6) الألوان ............. :root (--cream --olive --ink --clay)
+  7) الصور ............... data-img="doc" (صورة الدكتور) · "t1" "t2" "t3" (الفريق)
+  8) نصوص الخدمات ........ عناصر <li> جوه .svc
+  ترتيب الأقسام: الطبيب ← الخدمات ← الفريق ← أسئلة شائعة ← رأي المرضى ← السعر.
 -->
 <style>
-:root{--bg:#0B0B12;--surface:#15141F;--line:#26243A;--text:#EDEAF6;--muted:#9C97B5;--violet:#7C5CFC;--lime:#C8F169}
+:root{--cream:#F6F1E7;--olive:#4C5B3C;--olive2:#67794F;--ink:#26251F;--clay:#9C6B4A;--muted:#6E6A5E;--line:#DED6C4}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Tahoma,sans-serif;font-size:15px;line-height:1.75;letter-spacing:-.01em}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"Segoe UI",Tahoma,sans-serif;font-size:15px;line-height:1.85}
+h1,h2,h3{font-family:"Noto Naskh Arabic","Traditional Arabic",Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:0}
 a{color:inherit;text-decoration:none}
 bdi{white-space:nowrap}
 img{max-width:100%;display:block}
 .w{width:min(100% - 32px,1080px);margin-inline:auto}
-header{padding:14px 0 0}
-.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:.98rem}
-.brand i{width:22px;height:22px;border-radius:7px;background:var(--violet);display:grid;place-items:center;font-size:.7rem;color:#fff;font-style:normal;font-weight:800}
-.brand small{font-size:.58rem;color:var(--muted);font-weight:500;letter-spacing:.1em;display:block;line-height:1.4}
-.badge{font-size:.6rem;color:var(--lime);border:1px solid #2E3A1E;background:#151A0F;border-radius:999px;padding:5px 9px;white-space:nowrap}
-.hero{padding:26px 0 0;position:relative;overflow:hidden}
-.hero .glow{position:absolute;inset-inline-end:-40px;top:-40px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(124,92,252,.45),transparent 70%);filter:blur(10px);pointer-events:none}
-.hero .split > div{position:relative;z-index:1}
-.hero h1{font-size:1.9rem;line-height:1.25;margin:0 0 10px;font-weight:800;letter-spacing:-.03em;max-width:16ch}
-.hero h1 em{font-style:normal;color:var(--lime)}
-.hero p{margin:0 0 16px;color:var(--muted);font-size:.9rem;max-width:34ch}
-.big{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--violet);color:#fff;border-radius:14px;padding:16px;font-weight:800;font-size:1rem;box-shadow:0 12px 30px -14px rgba(124,92,252,.8)}
-.big small{font-weight:500;font-size:.72rem;opacity:.8;display:block;text-align:center}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 0;padding:0;list-style:none}
-.chips li{font-size:.68rem;color:#CFCAE6;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 10px}
-.chips li b{color:var(--lime);font-weight:700}
-section{padding-top:30px}
-h2{font-size:1.2rem;margin:0 0 4px;font-weight:800;letter-spacing:-.02em}
-.hero p.hero-name{font-size:.82rem;color:var(--lime);font-weight:700;margin:0 0 8px;letter-spacing:.02em}
-.sub{font-size:.76rem;color:var(--muted);margin:0 0 14px}
-.prices{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:.86rem}
-.prices th{font-size:.64rem;color:var(--muted);text-align:right;font-weight:600;padding:11px 14px;letter-spacing:.08em}
-.prices td{padding:13px 14px;border-top:1px solid var(--line)}
-.prices td:last-child{text-align:left;color:var(--lime);font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
-.prices td span{display:block;font-size:.68rem;color:var(--muted);font-weight:400}
-.svc{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.svc div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px}
-.svc b{display:block;font-size:.86rem;margin-bottom:3px}
-.svc p{margin:0;font-size:.72rem;color:var(--muted);line-height:1.6}
-.why{display:grid;gap:14px}
-.why img{width:100%;height:190px;object-fit:cover;border-radius:14px;filter:saturate(.9)}
-.why ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.why li{display:flex;gap:9px;font-size:.85rem;color:#D5D0E8}
-.why li::before{content:"";flex:0 0 7px;height:7px;margin-top:8px;border-radius:2px;background:var(--lime)}
-.rev .it{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px;margin-bottom:8px;font-size:.83rem;color:#D8D3E9}
-.rev .it b{display:block;font-size:.7rem;color:var(--muted);font-weight:500;margin-top:7px}
-.price{background:linear-gradient(135deg,#1B1436,#101828);border:1px solid #2C2550;border-radius:16px;padding:20px 16px;margin-top:30px}
-.price h2{font-size:.68rem;letter-spacing:.2em;color:#B9A9FF;margin:0 0 8px;font-weight:700}
-.price-text{margin:0;font-size:.9rem;line-height:1.95;color:#F0EDFA}
-.price a{display:inline-flex;margin-top:12px;background:var(--lime);color:#0B0B12;border-radius:10px;padding:11px 18px;font-size:.82rem;font-weight:800}
-footer{padding:24px 0 92px;color:#7E7995;font-size:.7rem;line-height:1.9}
-footer b{color:#EDEAF6;display:block;font-size:.82rem;margin-bottom:3px}
-.bar{position:fixed;inset-inline:0;bottom:0;background:rgba(11,11,18,.95);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:9px 14px calc(9px + env(safe-area-inset-bottom));z-index:20}
-.bar a{display:flex;justify-content:center;background:var(--violet);color:#fff;border-radius:11px;padding:12px;font-weight:800;font-size:.9rem}
+header{padding:16px 0 0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{font-family:"Noto Naskh Arabic","Traditional Arabic",Georgia,serif;font-size:1.05rem;line-height:1.2}
+.logo small{display:block;font-family:"Segoe UI",Tahoma,sans-serif;font-size:.6rem;color:var(--muted);letter-spacing:.12em}
+.tel{font-size:.74rem;border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--olive);font-weight:600}
+.demo{display:block;background:#EFE7D6;color:#7A6B4C;text-align:center;font-size:.66rem;letter-spacing:.08em;padding:6px;margin-top:12px}
+.hero{padding:18px 0 0}
+.portrait{position:relative;border-radius:16px;overflow:hidden;background:#E4DCCB}
+.portrait img{width:100%;height:340px;object-fit:cover;object-position:50% 22%}
+.portrait .plate{position:absolute;inset-inline:10px;bottom:10px;background:rgba(246,241,231,.95);border-radius:12px;padding:12px 14px}
+.portrait .plate b{display:block;font-family:"Noto Naskh Arabic","Traditional Arabic",Georgia,serif;font-size:1.15rem;line-height:1.3}
+.portrait .plate span{font-size:.74rem;color:var(--muted)}
+h1{font-size:1.5rem;line-height:1.4;margin:20px 0 10px}
+.intro{font-size:.92rem;color:#3A382F;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;padding:0;list-style:none}
+.chips li{font-size:.72rem;border:1px solid var(--olive);color:var(--olive);border-radius:999px;padding:4px 10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 0;text-align:center}
+.stats div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 6px}
+.stats b{display:block;font-size:1.15rem;color:var(--olive);font-family:Georgia,serif}
+.stats span{font-size:.66rem;color:var(--muted)}
+.svc-sec{margin-top:30px}
+h2.sec{font-size:1.25rem;margin:0 0 4px}
+.sec-sub{font-size:.8rem;color:var(--muted);margin:0 0 14px}
+.svc{list-style:none;margin:0;padding:0}
+.svc li{border-inline-start:2px solid var(--olive2);padding:0 14px 14px 0;position:relative}
+.svc li:last-child{padding-bottom:0}
+.svc b{display:block;font-size:.98rem;font-weight:700}
+.svc span{font-size:.82rem;color:var(--muted)}
+.team{margin-top:30px}
+.team .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.team figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.team img{width:100%;height:110px;object-fit:cover}
+.team figcaption{padding:7px 8px;font-size:.68rem;line-height:1.5}
+.team figcaption b{display:block;font-size:.74rem}
+.faq{margin-top:30px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 13px;margin-bottom:7px}
+.faq summary{font-size:.88rem;font-weight:600;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";float:left;color:var(--olive);font-weight:700}
+.faq details[open] summary::after{content:"-"}
+.faq p{margin:8px 0 0;font-size:.82rem;color:var(--muted);line-height:1.75}
+.rev{margin-top:30px}
+.rev .it{border-top:1px solid var(--line);padding:12px 0;font-size:.85rem;color:#3A382F}
+.rev .it b{display:block;font-size:.74rem;color:var(--muted);margin-top:6px;font-weight:400}
+.price{margin-top:30px;background:var(--olive);color:#F2EEE2;border-radius:14px;padding:20px 16px}
+.price h2{font-size:.72rem;letter-spacing:.2em;margin:0 0 8px;color:#D9CBA6;font-weight:600;font-family:"Segoe UI",Tahoma,sans-serif}
+.price-text{margin:0;font-size:.9rem;line-height:1.95}
+.price a{display:inline-flex;margin-top:12px;background:#F2EEE2;color:var(--olive);border-radius:9px;padding:10px 16px;font-size:.8rem;font-weight:700}
+footer{margin-top:26px;padding:18px 0 92px;font-size:.72rem;color:var(--muted);line-height:1.9;border-top:1px solid var(--line)}
+.bar{position:fixed;inset-inline:0;bottom:0;background:rgba(246,241,231,.96);border-top:1px solid var(--line);padding:9px 14px calc(9px + env(safe-area-inset-bottom));z-index:20}
+.bar a{display:flex;justify-content:center;background:var(--olive);color:#fff;border-radius:10px;padding:12px;font-weight:700;font-size:.9rem}
 @media(min-width:760px){
- .hero .split{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center}
- .hero h1{font-size:2.6rem;max-width:18ch}
- .big{max-width:320px}
- .why{grid-template-columns:.9fr 1.1fr;align-items:center;gap:26px}
- .why img{height:300px}
- .svc{grid-template-columns:repeat(4,1fr)}
- .rev .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .hero .split{display:grid;grid-template-columns:340px 1fr;gap:28px;align-items:start}
+ .portrait img{height:420px}
+ h1{font-size:2.1rem;margin-top:0}
+ .two{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+ .team .cards{grid-template-columns:repeat(3,1fr)}
+ .team img{height:150px}
  footer{padding-bottom:40px}
 }
 </style>
@@ -85,65 +92,58 @@ footer b{color:#EDEAF6;display:block;font-size:.82rem;margin-bottom:3px}
 <body>
 <header class="w">
   <div class="row">
-    <div class="brand"><i style="overflow:hidden"><img src="data:image/jpeg;base64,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" alt="" style="width:100%;height:100%;object-fit:cover"></i><div>عيادة منقريوس للأسنان<small>أسنان · مصر الجديدة</small></div></div>
-    
+    <div class="logo">عيادة منقريوس للأسنان<small>أسنان · مصر الجديدة</small></div>
+    <a class="tel" href="tel:+201226006963"><bdi>0122 600 6963</bdi></a>
   </div>
+  
 </header>
 
 <main class="w">
   <section class="hero">
     <div class="split">
-      <div>
-        <p class="hero-name">عيادة منقريوس للأسنان · مصر الجديدة</p>
-        <h1>احجز ميعادك في <em>دقيقة واحدة</em></h1>
-        <p>مش محتاج تتصل ولا تستنى. ابعت رسالة واتساب، وبنرد عليك بمواعيد النهاردة أو بكرة.</p>
-        <a class="big" href="https://wa.me/201226006963?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%85%D9%8A%D8%B9%D8%A7%D8%AF%20%D9%81%D9%8A%20%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D9%85%D9%86%D9%82%D8%B1%D9%8A%D9%88%D8%B3%20%D9%84%D9%84%D8%A3%D8%B3%D9%86%D8%A7%D9%86">احجز على واتساب</a>
-        <ul class="chips">
-          <li><b>١٠</b> دقايق انتظار</li>
-          <li>مواعيد مسائية</li>
-          <li>مصر الجديدة</li>
-        </ul>
+      <div class="portrait">
+        <img style="height:200px" data-img="doc" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22800%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%234C5B3C%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2393A574%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22800%22%20height%3D%22800%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20x%3D%22300%22%20y%3D%22300%22%20width%3D%22200%22%20height%3D%22200%22%20rx%3D%2240%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.14%22%2F%3E%3Cimage%20href%3D%22data%3Aimage%2Fjpeg%3Bbase64%2C%2F9j%2F4AAQSkZJRgABAQAAAQABAAD%2F2wBDAAgGBgcGBQgHBwcJCQgKDBUODAsLDBkSEw8VHhsgHx4bHR0hJTApISMtJB0dKjkqLTEzNjY2ICg7Pzo0PjA1NjP%2F2wBDAQkJCQwLDBgODhgzIh0iMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzP%2FwAARCADIAMgDASIAAhEBAxEB%2F8QAGgABAAMBAQEAAAAAAAAAAAAAAAMEBQIBBv%2FEAEAQAAEDAgMEBgYGCQUAAAAAAAABAgMEEQUSIRMxQVEUImFxkbEjMjNCUoEGNENiocEVU2Nyc9Hh8PEkNlSCsv%2FEABoBAQEBAQEBAQAAAAAAAAAAAAABAgMEBQb%2FxAAhEQEAAgICAwADAQAAAAAAAAAAARECEiExAxNBBCJhUf%2FaAAwDAQACEQMRAD8A%2BrAB7H5wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADuKF8rnZNyaucuiNTmq8AsRfTgFxjbdSkidPIu%2BXZ3RP3U4d6nUeE1L%2FXayNP2jtfBBbUYZT0og0aihpqNrHSyySq73Y0RE8V%2FkQNqGM9jTQx295%2FXXxXT8Bd9E4VNSqgsrOyp%2Bs6P4TNTX%2FsnFPxIpYHwWzWVjvVcmqO7lFpX2EYADIAAAAAAAAAAAAAAAAAAAAA8Pso8PhfSQOp2RozIjkRW31VN9%2BZ8cfZ4JLtcHp%2Fu3Z4L%2Fgx5Orev8SInKYlFJFNHvatvwIjaIZKaKT1m2XmmhzjJ7Z8f%2BPmcXa5%2Bwa3VVctk7TNmys9C3XL6y814%2FI3caayibG5r7yuujPupuVe%2Fl39h86dsOnzvNFZTAWKJ7tuyLfC9eu1dUVN6r3lcmptNs%2F4Y18V6qeZXKO0IADIAAAAAAAAAAAAAAAAAAAAAH0%2F0YlvSTxfA9HJ3Kn9D5g2vozLkr5IvjjXxRf8AJnOLxej8fKvJD6krzz5PRM9ovg3tUVNRsuq32n%2Fn%2Bpi4lU7Cif1vSTXYnO3vL%2BXzOOMW%2Bh5PJGMMjEavpla97XejTqs7ufmvzKoB6IinycspmbkJWaUkn3nNb5qv5ERK%2FSmibzVzvxsnkUhEACMgAAAAAAAAAAAAAAAAAAAAAXMJkdFiUT2aLr5KUy1hn1%2BP5%2BSiem8OMofQpme7mrl8VK2K4ZtqvSb1GoiJbTmvmadDFdzpXe7oneR131t%2Fcnkcb54fRywicOXy1VSPpLZ7Lm3WK5fxWTPV5PganjvX8igdo6fOziIymICWf7L%2BGhESTfZfw081CR0jAAZAAAAAAAAAAAAAAAAAAAAAAu4Sl8SZ3L5KUi5hVUyjxKKaVOol0XsvpcT03462i32kceyiRnLf38TPrfrb%2B5DTvfrN1Rdy80MTG5dk2d3GyNT5pb%2BZ58eZfV8sxGFvmpZNrM%2BX4nKpwqWB67g49D5EzfLwkl9WL9xPNSNEcrkamqqdyq3RrdcqWvz3qvmD44AAQAAAAAAAAAAAAAAAAAAAAAAAB9L9HsR2kfQZXddvsu1OKFf6SSenZFz6y%2BFk%2FMw45HxSI9jsr2rdFTgpYrq19dVuqHoiKqIlk3af2pnX9ren334tZ7Vj1NWu7NfyPD1jsjvVunFOZp54dJ6Nv33Jp2IcBznPdmdvUAkAAQAAAAAAAAAAAAAAauHYZFXYZUv3VLX5YtdHLa9vMpUVI6sq2w%2Br8bvhRN6qNodPXlx%2FVcF7F6aCkxFYqa%2ByyNcl1vvQsYVh1PUwPkq1c3aPSGHX37Kt%2FIm0Vax4spy1ZIPXsdHI5j22e1VRU7dympV4UxmGU9XBq%2FZI%2BaO91RF95C3EM44ZZXXxlAudHj%2FQfSftekbPfpbLc6ipYnYJPU5XbVszWN14L2C1jxzPCiC%2FUUkNDSoyoutbJZ2W%2BkTe3mpDh9L02vih3MVbvXk1N424tNJjKMfqsC9ilJDTzRyUt%2BjTMR8d9V7UJMNpqZ9FXVNTG%2BXYZLNR6t39pNuLa9c7as0GlUU9JLhi1tIySLJIkb2OdmTXiikcNLG%2FBqirW%2B1ZK1rddLL2F2gnxTdKILtDSRSwy1VS97aaKyLl9Z7l4IWIIsNrpEp445aWV%2BkciyZ0VeCKnAk5UR45mmUC5RUm0xWKkqG%2FaZHp4kFXG2KrniZ6jXuRO66lv4zpMRaIF3FqWOjxGSGHRiNauq33pzLdVTYdh06U08FRI%2FKiumY%2B2%2F4U4oTaGvXNz%2FGOAv3dwK5AAAAADTppHxYDLKx1ntqmOavblJayupehTSUmlRW%2B2b%2BrT3k%2BamRndlyZlyKt7X0vzseGdHf3TEVDRxlqvxFrW6qsMdvAvVj8PpUp6KZ1VtKVEusOW2ZdVXXiYKyPVyPc9VelrLdb9mp45znuc5zlVV3quqjXo91TMxHbUxtjJJ4q%2BG%2Byqm5u5yb0UkqauSifhk0X%2FEbmau5yXXRTIzvyozMuRNUS%2BiL3Bz3Ptmcq2SyXW9k5J2DVPbzMx9beIR07Po%2B11M68MtTnanFnV9X5WPMOqX0WA1U0SMV7ahvrNunAxc7suTMuS97X0vztzGd%2BVzMy5F1VL6KvcNeKX3fttEfGniELKuN2JUt1jevpmb3Ru%2FkSYckNHhk1XU7T0%2FoGbO2a3FUuZDJHx5mseqI5LOstrp28wr3q1Gucqo3cl9E7uQ14pPZG21ctp3RK3Bpaek2%2BakXbN2tr5V3oluBxhMuxwfFJdmx9kZ1JEu1deKGQ172eo9W6W0W2nII96NcxrlRHb0RdF7xovu%2FaJpr4i9a3DIqmm6lPH1ZYGpbZu56cFOKf%2FbNZ%2FHZ%2BRlte9jXNa9UR29EWyL38wj3o1zM65F1VLrZV7hqnt%2Fa%2F41aFOl4RUUDMvSNokzGrpn5oc4fhlTHWxzVMboIIXI975UypZPMy7nT5pZLZ5XutuzuVRqRnjxcdLsdaxcdStdpHt8%2FciqTVeEVk2JSbKFXxyvVzZE1ZZVve5lHSSypHkbK9GfDmW3gWv8SPJFVkvY1KyoxiZ0S5mdVl%2BCqiWNOiTFWzx0dZBtqP3llaita3mjj5w62suyybV%2BT4cy28CTjxTWPlrKcpezZNtJsvZ5ly919DgA04zyAAIAAC3T01OtEtRUSzJ6TZokbUXhe%2BpFV0%2FRpEa1%2B0Y5qPY61szVTTTgpJBU07KR1PPDJIm02iK16N1ta25SOqqHVM%2BfIkbGtRjGpua1NETtJzbrOuvHawyjp%2BgR1Erqnr5%2FZMRUbZbaqVaeLb1MUWa2d6Nvyuti1HXxJQMpnsn6ub2c2VHX5pbUq08uwqYpct8j0dbnZbiLMteKWpcN2TqlrpLsij2jHJuema399xUhSHaemdIjP2aIq3%2BZaZiT0pqmnczMya%2BXnHdbrbs0QpFi%2FplOPE4reIU0NLUPp4nyOcxVRyuRET5HtJh%2FS6aaXPlVukbf1jkRXKngnkQ1dR0qrmqLZc7r232LMOKyU0VOyGONEi63Wajlc7it%2BHBPkZ5pYnDaZnpnlitp%2BiVb4Wuz5ba7t6X%2FMimcySeRzGZWOVVRu%2FKnItV1VT1bnSthkbKtrrnRU0S263YaYiIqVMkp4H1NTHCy13rbXcnavYRklPO%2BmqY5meuxbpfd8%2BwSkVfLuoZRsb%2Fp5ppHovvMREcnNFueQQbWGofmtso0f39ZEsdTy00jfQ0yxPVb3WVVROxE5HtJUxQbdksT5GSsyLldZU1vv%2BROaa%2FXblWJqqDo0jWNXNmja%2FxS9iOVWLI7ZNVrOCPW6%2BJJUz9JkY%2B2XLGxnPclr%2FAIFZ4qUzsPd%2Bjoqtj82a%2BdvFqZrIvahDVwdFrJYL5tm5W33XJY698TaXI32COat9UejluqKhFVVHSquafLl2jldbfb5ki28tdeOyqp%2Bj7LrXzxNk7r8CWOmp2U0c1TNI3aKuRsbUVbItlVewiqajpGy6ttnE2PvtxJY6uJaZkNTCsqRqqsVr8qpfVUXfdBzSRrcqrkajnZXXS%2Bi2tdO7geHr1arnOamVFXRN9uy6nhWJAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH%2F%2FZ%22%20x%3D%22320%22%20y%3D%22320%22%20width%3D%22160%22%20height%3D%22160%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%20clip-path%3D%22inset%280%20round%2028%29%22%2F%3E%3C%2Fsvg%3E" alt="د. مروان الشاذلي">
+        <div class="plate"><b>عيادة منقريوس للأسنان</b><span>أسنان · مصر الجديدة</span></div>
       </div>
-      <div class="glow"></div>
+      <div>
+        <p class="hero-name">عيادة أسنان</p>
+        <h1>أنا بشرح كل خطوة قبل ما أعملها، لأن الفهم نص العلاج</h1>
+        <p class="intro">سنين في علاج الأسنان، وبقعد مع كل مريض أول زيارة لحد ما نفهم المشكلة وبنختار الخطة مع بعض، وبالسعر المكتوب قبل ما نبدأ.</p>
+        
+        
+      </div>
     </div>
   </section>
 
-  
+  <div class="two">
+    <section class="svc-sec">
+      <h2 class="sec">الخدمات</h2>
+      <p class="sec-sub">كل خدمة بسعرها ومدة جلستها.</p>
+      <ul class="svc"><li><b>كشف واستشارة</b><span>فحص كامل وخطة مكتوبة بالسعر.</span></li><li><b>تنظيف وتلميع</b><span>إزالة جير وتلميع في جلسة واحدة.</span></li><li><b>حشو تجميلي</b><span>حشو بلون السن، بدون ألم.</span></li><li><b>علاج جذور</b><span>جلسة أو اتنين، بتخدير موضعي.</span></li><li><b>تقويم</b><span>معدني أو شفاف، بمتابعة منتظمة.</span></li></ul>
+    </section>
 
-  <section>
-    <h2>الخدمات</h2>
-    <p class="sub">اللي بنعمله كل يوم.</p>
-    <div class="svc"><div><b>كشف واستشارة</b><p>فحص كامل وخطة مكتوبة بالسعر.</p></div><div><b>تنظيف وتلميع</b><p>إزالة جير وتلميع في جلسة واحدة.</p></div><div><b>حشو تجميلي</b><p>حشو بلون السن، بدون ألم.</p></div><div><b>علاج جذور</b><p>جلسة أو اتنين، بتخدير موضعي.</p></div></section>
+    
+  </div>
 
-  <section class="why">
-    <img data-img="img1" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22800%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231B1436%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%234B3A8F%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22800%22%20height%3D%22800%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20x%3D%22300%22%20y%3D%22300%22%20width%3D%22200%22%20height%3D%22200%22%20rx%3D%2240%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.14%22%2F%3E%3Cimage%20href%3D%22data%3Aimage%2Fjpeg%3Bbase64%2C%2F9j%2F4AAQSkZJRgABAQAAAQABAAD%2F2wBDAAgGBgcGBQgHBwcJCQgKDBUODAsLDBkSEw8VHhsgHx4bHR0hJTApISMtJB0dKjkqLTEzNjY2ICg7Pzo0PjA1NjP%2F2wBDAQkJCQwLDBgODhgzIh0iMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzP%2FwAARCADIAMgDASIAAhEBAxEB%2F8QAGgABAAMBAQEAAAAAAAAAAAAAAAMEBQIBBv%2FEAEAQAAEDAgMEBgYGCQUAAAAAAAABAgMEEQUSIRMxQVEUImFxkbEjMjNCUoEGNENiocEVU2Nyc9Hh8PEkNlSCsv%2FEABoBAQEBAQEBAQAAAAAAAAAAAAABAgMEBQb%2FxAAhEQEAAgICAwADAQAAAAAAAAAAARECEiExAxNBBCJhUf%2FaAAwDAQACEQMRAD8A%2BrAB7H5wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADuKF8rnZNyaucuiNTmq8AsRfTgFxjbdSkidPIu%2BXZ3RP3U4d6nUeE1L%2FXayNP2jtfBBbUYZT0og0aihpqNrHSyySq73Y0RE8V%2FkQNqGM9jTQx295%2FXXxXT8Bd9E4VNSqgsrOyp%2Bs6P4TNTX%2FsnFPxIpYHwWzWVjvVcmqO7lFpX2EYADIAAAAAAAAAAAAAAAAAAAAA8Pso8PhfSQOp2RozIjkRW31VN9%2BZ8cfZ4JLtcHp%2Fu3Z4L%2Fgx5Orev8SInKYlFJFNHvatvwIjaIZKaKT1m2XmmhzjJ7Z8f%2BPmcXa5%2Bwa3VVctk7TNmys9C3XL6y814%2FI3caayibG5r7yuujPupuVe%2Fl39h86dsOnzvNFZTAWKJ7tuyLfC9eu1dUVN6r3lcmptNs%2F4Y18V6qeZXKO0IADIAAAAAAAAAAAAAAAAAAAAAH0%2F0YlvSTxfA9HJ3Kn9D5g2vozLkr5IvjjXxRf8AJnOLxej8fKvJD6krzz5PRM9ovg3tUVNRsuq32n%2Fn%2Bpi4lU7Cif1vSTXYnO3vL%2BXzOOMW%2Bh5PJGMMjEavpla97XejTqs7ufmvzKoB6IinycspmbkJWaUkn3nNb5qv5ERK%2FSmibzVzvxsnkUhEACMgAAAAAAAAAAAAAAAAAAAAAXMJkdFiUT2aLr5KUy1hn1%2BP5%2BSiem8OMofQpme7mrl8VK2K4ZtqvSb1GoiJbTmvmadDFdzpXe7oneR131t%2Fcnkcb54fRywicOXy1VSPpLZ7Lm3WK5fxWTPV5PganjvX8igdo6fOziIymICWf7L%2BGhESTfZfw081CR0jAAZAAAAAAAAAAAAAAAAAAAAAAu4Sl8SZ3L5KUi5hVUyjxKKaVOol0XsvpcT03462i32kceyiRnLf38TPrfrb%2B5DTvfrN1Rdy80MTG5dk2d3GyNT5pb%2BZ58eZfV8sxGFvmpZNrM%2BX4nKpwqWB67g49D5EzfLwkl9WL9xPNSNEcrkamqqdyq3RrdcqWvz3qvmD44AAQAAAAAAAAAAAAAAAAAAAAAAAB9L9HsR2kfQZXddvsu1OKFf6SSenZFz6y%2BFk%2FMw45HxSI9jsr2rdFTgpYrq19dVuqHoiKqIlk3af2pnX9ren334tZ7Vj1NWu7NfyPD1jsjvVunFOZp54dJ6Nv33Jp2IcBznPdmdvUAkAAQAAAAAAAAAAAAAAauHYZFXYZUv3VLX5YtdHLa9vMpUVI6sq2w%2Br8bvhRN6qNodPXlx%2FVcF7F6aCkxFYqa%2ByyNcl1vvQsYVh1PUwPkq1c3aPSGHX37Kt%2FIm0Vax4spy1ZIPXsdHI5j22e1VRU7dympV4UxmGU9XBq%2FZI%2BaO91RF95C3EM44ZZXXxlAudHj%2FQfSftekbPfpbLc6ipYnYJPU5XbVszWN14L2C1jxzPCiC%2FUUkNDSoyoutbJZ2W%2BkTe3mpDh9L02vih3MVbvXk1N424tNJjKMfqsC9ilJDTzRyUt%2BjTMR8d9V7UJMNpqZ9FXVNTG%2BXYZLNR6t39pNuLa9c7as0GlUU9JLhi1tIySLJIkb2OdmTXiikcNLG%2FBqirW%2B1ZK1rddLL2F2gnxTdKILtDSRSwy1VS97aaKyLl9Z7l4IWIIsNrpEp445aWV%2BkciyZ0VeCKnAk5UR45mmUC5RUm0xWKkqG%2FaZHp4kFXG2KrniZ6jXuRO66lv4zpMRaIF3FqWOjxGSGHRiNauq33pzLdVTYdh06U08FRI%2FKiumY%2B2%2F4U4oTaGvXNz%2FGOAv3dwK5AAAAADTppHxYDLKx1ntqmOavblJayupehTSUmlRW%2B2b%2BrT3k%2BamRndlyZlyKt7X0vzseGdHf3TEVDRxlqvxFrW6qsMdvAvVj8PpUp6KZ1VtKVEusOW2ZdVXXiYKyPVyPc9VelrLdb9mp45znuc5zlVV3quqjXo91TMxHbUxtjJJ4q%2BG%2Byqm5u5yb0UkqauSifhk0X%2FEbmau5yXXRTIzvyozMuRNUS%2BiL3Bz3Ptmcq2SyXW9k5J2DVPbzMx9beIR07Po%2B11M68MtTnanFnV9X5WPMOqX0WA1U0SMV7ahvrNunAxc7suTMuS97X0vztzGd%2BVzMy5F1VL6KvcNeKX3fttEfGniELKuN2JUt1jevpmb3Ru%2FkSYckNHhk1XU7T0%2FoGbO2a3FUuZDJHx5mseqI5LOstrp28wr3q1Gucqo3cl9E7uQ14pPZG21ctp3RK3Bpaek2%2BakXbN2tr5V3oluBxhMuxwfFJdmx9kZ1JEu1deKGQ172eo9W6W0W2nII96NcxrlRHb0RdF7xovu%2FaJpr4i9a3DIqmm6lPH1ZYGpbZu56cFOKf%2FbNZ%2FHZ%2BRlte9jXNa9UR29EWyL38wj3o1zM65F1VLrZV7hqnt%2Fa%2F41aFOl4RUUDMvSNokzGrpn5oc4fhlTHWxzVMboIIXI975UypZPMy7nT5pZLZ5XutuzuVRqRnjxcdLsdaxcdStdpHt8%2FciqTVeEVk2JSbKFXxyvVzZE1ZZVve5lHSSypHkbK9GfDmW3gWv8SPJFVkvY1KyoxiZ0S5mdVl%2BCqiWNOiTFWzx0dZBtqP3llaita3mjj5w62suyybV%2BT4cy28CTjxTWPlrKcpezZNtJsvZ5ly919DgA04zyAAIAAC3T01OtEtRUSzJ6TZokbUXhe%2BpFV0%2FRpEa1%2B0Y5qPY61szVTTTgpJBU07KR1PPDJIm02iK16N1ta25SOqqHVM%2BfIkbGtRjGpua1NETtJzbrOuvHawyjp%2BgR1Erqnr5%2FZMRUbZbaqVaeLb1MUWa2d6Nvyuti1HXxJQMpnsn6ub2c2VHX5pbUq08uwqYpct8j0dbnZbiLMteKWpcN2TqlrpLsij2jHJuema399xUhSHaemdIjP2aIq3%2BZaZiT0pqmnczMya%2BXnHdbrbs0QpFi%2FplOPE4reIU0NLUPp4nyOcxVRyuRET5HtJh%2FS6aaXPlVukbf1jkRXKngnkQ1dR0qrmqLZc7r232LMOKyU0VOyGONEi63Wajlc7it%2BHBPkZ5pYnDaZnpnlitp%2BiVb4Wuz5ba7t6X%2FMimcySeRzGZWOVVRu%2FKnItV1VT1bnSthkbKtrrnRU0S263YaYiIqVMkp4H1NTHCy13rbXcnavYRklPO%2BmqY5meuxbpfd8%2BwSkVfLuoZRsb%2Fp5ppHovvMREcnNFueQQbWGofmtso0f39ZEsdTy00jfQ0yxPVb3WVVROxE5HtJUxQbdksT5GSsyLldZU1vv%2BROaa%2FXblWJqqDo0jWNXNmja%2FxS9iOVWLI7ZNVrOCPW6%2BJJUz9JkY%2B2XLGxnPclr%2FAIFZ4qUzsPd%2Bjoqtj82a%2BdvFqZrIvahDVwdFrJYL5tm5W33XJY698TaXI32COat9UejluqKhFVVHSquafLl2jldbfb5ki28tdeOyqp%2Bj7LrXzxNk7r8CWOmp2U0c1TNI3aKuRsbUVbItlVewiqajpGy6ttnE2PvtxJY6uJaZkNTCsqRqqsVr8qpfVUXfdBzSRrcqrkajnZXXS%2Bi2tdO7geHr1arnOamVFXRN9uy6nhWJAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH%2F%2FZ%22%20x%3D%22320%22%20y%3D%22320%22%20width%3D%22160%22%20height%3D%22160%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%20clip-path%3D%22inset%280%20round%2028%29%22%2F%3E%3C%2Fsvg%3E" alt="أجهزة العيادة">
-    <div>
-      <h2>ليه الناس بتحجز هنا</h2>
-      <p class="sub">ثلاث حاجات بس، ومش بنوعد بأكتر منها.</p>
-      <ul>
-        <li>السعر بيتقال قبل الجلسة، مفيش مفاجآت في الآخر.</li>
-        <li>المواعيد بتبدأ في وقتها، والانتظار أقل من ١٠ دقايق.</li>
-        <li>كل جلسة بتتسجل، فبتعرف إنت عملت إيه وإمتى.</li>
-      </ul>
-    </div>
-  </section>
+  <section class="faq">
+    <h2 class="sec">أسئلة شائعة</h2>
+    <p class="sec-sub">إجابات سريعة قبل ما تحجز.</p><details open><summary>الكشف بياخد قد إيه؟</summary><p>من ٢٠ لـ ٣٠ دقيقة، وبعدها بنبعتلك الخطة والسعر مكتوبين على واتساب.</p></details><details><summary>الزراعة بتوجع؟</summary><p>الجلسة بتتعمل بتخدير موضعي، والألم بعدها بيتحكم فيه بمسكن عادي في أول يومين.</p></details><details><summary>فيه تقسيط؟</summary><p>الخطط الطويلة بتتقسم على الجلسات، وكل جلسة بتتحاسب لوحدها.</p></details><details><summary>فيه مواعيد مسائية؟</summary><p>أيوة، لحد ٩ بالليل.</p></details></section>
 
   
 
-  <section>
-    <div class="price">
-      <h2>السعر</h2>
-      <p class="price-text">الصفحة بـ٥٠٠٠ جنيه مرة واحدة. الدومين والاستضافة على حسابك أنت، فمفيش اشتراك شهري. ٥٠٪ مقدم والباقي لما الصفحة تطلع. والسورس كود كامل بتاعك خلال ٤٨ ساعة.</p>
-      <a href="https://wa.me/201226006963?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%85%D9%8A%D8%B9%D8%A7%D8%AF%20%D9%81%D9%8A%20%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D9%85%D9%86%D9%82%D8%B1%D9%8A%D9%88%D8%B3%20%D9%84%D9%84%D8%A3%D8%B3%D9%86%D8%A7%D9%86">اطلب الصفحة على واتساب</a>
-    </div>
+  <section class="price">
+    <h2>السعر</h2>
+    <p class="price-text">الصفحة بـ٥٠٠٠ جنيه مرة واحدة. الدومين والاستضافة على حسابك أنت، فمفيش اشتراك شهري. ٥٠٪ مقدم والباقي لما الصفحة تطلع. والسورس كود كامل بتاعك خلال ٤٨ ساعة.</p>
+    <a href="https://wa.me/201226006963?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%85%D9%8A%D8%B9%D8%A7%D8%AF%20%D9%81%D9%8A%20%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D9%85%D9%86%D9%82%D8%B1%D9%8A%D9%88%D8%B3%20%D9%84%D9%84%D8%A3%D8%B3%D9%86%D8%A7%D9%86">اطلب الصفحة على واتساب</a>
   </section>
 </main>
 
-<footer class="w">
-  <b>عيادة منقريوس للأسنان</b>
-  مصر الجديدة، القاهرة · واتساب <bdi>0122 600 6963</bdi><br>
-  
-  <bdi>©</bdi> <bdi>2027</bdi> · عيادة منقريوس للأسنان
+<footer>
+  <div class="w">
+    عيادة منقريوس للأسنان · مصر الجديدة، القاهرة · واتساب <bdi>0122 600 6963</bdi><br>
+    
+    <bdi>©</bdi> <bdi>2027</bdi> · عيادة منقريوس للأسنان
+  </div>
 </footer>
 <div class="bar"><a href="https://wa.me/201226006963?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%85%D9%8A%D8%B9%D8%A7%D8%AF%20%D9%81%D9%8A%20%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D9%85%D9%86%D9%82%D8%B1%D9%8A%D9%88%D8%B3%20%D9%84%D9%84%D8%A3%D8%B3%D9%86%D8%A7%D9%86">احجز على واتساب</a></div>
 </body>
