@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFFFFF">
+<title>حمادة صلاح الشريف للمحاماة و الاستشارات القانونية · عام</title>
+<!--
+  ================= متغيرات القالب ٦ : «الأسعار والأسئلة» =================
+  1) اسم المكتب ......... كلينيك ٣٦
+  2) المنطقة ............. الشيخ زايد، الجيزة
+  3) الرقم المعروض ....... 0100 000 0000
+  4) رقم الواتساب في اللينكات ... 201000000000
+  5) الألوان ............. :root (--blue --blue-soft --ink --line)
+  6) الصور ............... data-img="img1" (صورة المكتب)
+  7) كروت الأسعار ........ عناصر .plan (الاسم + السعر + سطر)
+  8) الأسئلة ............. عناصر <details> جوه .faq
+  ترتيب الأقسام: عنوان ← أسعار ← خدمات ← أسئلة شائعة ← رأي المرضى ← السعر.
+-->
+<style>
+:root{--blue:#2F6FED;--blue-soft:#EEF3FF;--ink:#1F2937;--muted:#6B7280;--line:#E5E7EB;--bg:#FFFFFF;--soft:#F8FAFC}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,Tahoma,sans-serif;font-size:15px;line-height:1.8;font-weight:400}
+a{color:inherit;text-decoration:none}
+bdi{white-space:nowrap}
+img{max-width:100%;display:block}
+.w{width:min(100% - 32px,1080px);margin-inline:auto}
+header{padding:14px 0 10px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.98rem}
+.logo i{width:28px;height:28px;border-radius:9px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:.72rem;font-style:normal;font-weight:700}
+.logo small{display:block;font-size:.56rem;color:var(--muted);font-weight:400;letter-spacing:.08em}
+.tel{font-size:.72rem;color:var(--blue);font-weight:600;background:var(--blue-soft);border-radius:999px;padding:7px 12px}
+nav{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .pills{display:flex;gap:6px;overflow-x:auto;padding:9px 0;scrollbar-width:none}
+nav .pills::-webkit-scrollbar{display:none}
+nav a{flex:0 0 auto;font-size:.72rem;color:#374151;border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+nav a.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.demo{background:#FFF7E6;color:#8A6A16;text-align:center;font-size:.66rem;padding:6px 12px;letter-spacing:.02em}
+.hero{padding:20px 0 0}
+h1{font-size:1.55rem;line-height:1.35;margin:0 0 8px;font-weight:700;letter-spacing:-.02em}
+.hero p{margin:0;color:var(--muted);font-size:.86rem;max-width:36ch}
+.hero .box{margin-top:14px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--soft)}
+.hero img{width:100%;height:170px;object-fit:cover}
+.hero .box .in{padding:12px 14px}
+.hero .box b{display:block;font-size:.86rem}
+.hero .box span{font-size:.74rem;color:var(--muted)}
+.hero .cta{display:flex;align-items:center;justify-content:center;margin-top:12px;background:var(--blue);color:#fff;border-radius:12px;padding:13px;font-weight:700;font-size:.9rem}
+section{padding-top:28px}
+h2{font-size:1.15rem;margin:0 0 3px;font-weight:700}
+.hero p.hero-name{font-size:.8rem;color:var(--blue);font-weight:700;margin:0 0 6px}
+.sub{font-size:.76rem;color:var(--muted);margin:0 0 14px}
+.plans{display:grid;gap:8px}
+.plan{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff;position:relative}
+.plan.hot{border-color:#BBD0FF;background:var(--blue-soft)}
+.plan .tag{position:absolute;top:12px;left:12px;font-size:.6rem;background:var(--blue);color:#fff;border-radius:999px;padding:2px 8px}
+.plan b{display:block;font-size:.9rem}
+.plan .pr{font-size:1.3rem;font-weight:700;color:var(--blue);margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.plan .pr small{font-size:.68rem;color:var(--muted);font-weight:400}
+.plan span{font-size:.74rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid div{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}
+.grid b{display:block;font-size:.84rem;margin-bottom:2px}
+.grid p{margin:0;font-size:.7rem;color:var(--muted);line-height:1.6}
+.faq details{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:7px;background:#fff}
+.faq summary{font-size:.86rem;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--blue);font-weight:700}
+.faq details[open] summary::after{content:"−"}
+.faq p{margin:8px 0 0;font-size:.8rem;color:var(--muted);line-height:1.75}
+.rev{display:grid;gap:8px}
+.rev .it{border:1px solid var(--line);border-radius:12px;padding:12px;font-size:.82rem;color:#374151;background:#fff}
+.rev .it b{display:block;font-size:.7rem;color:var(--muted);font-weight:400;margin-top:6px}
+.price{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:18px 15px;margin-top:26px}
+.price h2{font-size:.66rem;letter-spacing:.18em;color:var(--blue);margin:0 0 8px;font-weight:700}
+.price-text{margin:0;font-size:.86rem;line-height:1.95;color:#374151}
+.price a{display:inline-flex;margin-top:12px;background:var(--blue);color:#fff;border-radius:10px;padding:10px 16px;font-size:.8rem;font-weight:700}
+footer{padding:22px 0 92px;font-size:.7rem;color:var(--muted);line-height:1.9;border-top:1px solid var(--line);margin-top:26px}
+footer b{color:var(--ink);display:block;font-size:.8rem;margin-bottom:3px}
+.bar{position:fixed;inset-inline:0;bottom:0;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:9px 14px calc(9px + env(safe-area-inset-bottom));z-index:20}
+.bar a{display:flex;justify-content:center;background:var(--blue);color:#fff;border-radius:11px;padding:12px;font-weight:700;font-size:.88rem}
+@media(min-width:760px){
+ .hero .split{display:grid;grid-template-columns:1fr 420px;gap:30px;align-items:center}
+ h1{font-size:2.2rem}
+ .hero img{height:240px}
+ .plans{grid-template-columns:repeat(3,1fr)}
+ .grid{grid-template-columns:repeat(3,1fr)}
+ .rev{grid-template-columns:1fr 1fr}
+ .duo{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+ footer{padding-bottom:40px}
+}
+</style>
+</head>
+<body>
+<header class="w">
+  <div class="row">
+    <div class="logo"><i>ع</i><div>حمادة صلاح الشريف للمحاماة و الاستشارات القانونية<small>عام · الشيخ زايد</small></div></div>
+    <a class="tel" href="tel:+201063194108"><bdi>0106 319 4108</bdi></a>
+  </div>
+</header>
+
+<nav>
+  <div class="w pills">
+    
+    <a class="on" href="#services">الخدمات</a>
+    <a href="#faq">أسئلة شائعة</a>
+    
+  </div>
+</nav>
+
+
+<main class="w">
+  <section class="hero">
+    <div class="split">
+      <div>
+        <p class="hero-name">حمادة صلاح الشريف للمحاماة و الاستشارات القانونية · الشيخ زايد</p>
+        <h1>أسعار واضحة، وإجابات على كل سؤال قبل الحجز</h1>
+        <p>استشارة قانونية، قضايا مدنية وجنائية، أحوال شخصية، شركات وعقاري وإداري. بنشرح الموقف والقانون قبل ما نبدأ، والأتعاب مكتوبة.</p>
+        <a class="cta" href="https://wa.me/201063194108?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%85%D9%8A%D8%B9%D8%A7%D8%AF%20%D9%81%D9%8A%20%D8%AD%D9%85%D8%A7%D8%AF%D8%A9%20%D8%B5%D9%84%D8%A7%D8%AD%20%D8%A7%D9%84%D8%B4%D8%B1%D9%8A%D9%81%20%D9%84%D9%84%D9%85%D8%AD%D8%A7%D9%85%D8%A7%D8%A9%20%D9%88%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86%D9%8A%D8%A9">كلمنا على واتساب</a>
+      </div>
+      <div class="box">
+        <img data-img="img1" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22800%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%232F6FED%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23BBD0FF%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22800%22%20height%3D%22800%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Ccircle%20cx%3D%22400%22%20cy%3D%22330%22%20r%3D%22150%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.10%22%2F%3E%3Ccircle%20cx%3D%22400%22%20cy%3D%22330%22%20r%3D%22110%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.10%22%2F%3E%3Ctext%20x%3D%22400%22%20y%3D%22372%22%20text-anchor%3D%22middle%22%20font-family%3D%22Tahoma%2CArial%2Csans-serif%22%20font-size%3D%22150%22%20font-weight%3D%22700%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.92%22%3E%D8%AD%3C%2Ftext%3E%3C%2Fsvg%3E" alt="المكتب">
+        <div class="in"><b>المواعيد</b><span>بميعاد مسبق على واتساب</span></div>
+      </div>
+    </div>
+  </section>
+
+  
+
+  <div class="duo">
+    <section id="services">
+      <h2>الخدمات</h2>
+      <p class="sub">اللي بنقدمه في المكتب.</p>
+      <div class="grid"><div><b>استشارة قانونية</b><p>قراءة المستندات وتقييم الموقف وخطة مكتوبة.</p></div><div><b>قضايا مدنية</b><p>مطالبات وتعويضات وعقود ومنازعات بين الأفراد.</p></div><div><b>قضايا جنائية</b><p>دفاع في الجنح والجنايات من التحقيق لحد الحكم.</p></div><div><b>أحوال شخصية</b><p>طلاق وخلع ونفقة وحضانة وميراث.</p></div><div><b>شركات وعقود</b><p>تأسيس وصياغة عقود ومراجعة قانونية للتعاقدات.</p></div><div><b>عقاري</b><p>بيع وشراء وشهر عقاري وإيجارات ونزاعات ملكية.</p></div></section>
+
+    <section id="faq">
+      <h2>أسئلة شائعة</h2>
+      <p class="sub">أكتر ٥ أسئلة بتتكرر على واتساب.</p>
+      <div class="faq"><details open><summary>أول استشارة بتبدأ إزاي؟</summary><p>بتبعتلنا صورة المستندات والموضوع على واتساب، وبنرد بميعاد للاستشارة، وبعدها بنبعتلك رأي قانوني مكتوب وخطة الخطوات.</p></details><details><summary>الأتعاب بتتحسب إزاي؟</summary><p>الاستشارة بسعرها المعلن، والقضية بتتقسم على مراحلها. بنكتب الاتفاق قبل ما نبدأ، ومفيش مبلغ بيتطلب من غير ورقة.</p></details><details><summary>القضية بتاخد وقت قد إيه؟</summary><p>بيختلف حسب نوع القضية والمحكمة. بنقولك المدة المتوقعة في أول جلسة، وبنبلغك بأي تأجيل أو تغيير في الموعد.</p></details><details><summary>محتاج توكيل رسمي؟</summary><p>في القضايا والتمثيل أمام المحكمة أيوه، بنجهزه في خطوة واحدة. الاستشارة نفسها مش محتاجة توكيل.</p></details><details><summary>بتقبلوا قضايا خارج القاهرة؟</summary><p>بنشتغل في القاهرة الكبرى، وبنقبل ملفات من محافظات تانية حسب نوع القضية. اسأل ونقولك بصراحة.</p></details></div>
+    </section>
+  </div>
+
+  
+
+  <section>
+    <div class="price">
+      <h2>السعر</h2>
+      <p class="price-text">الصفحة بـ٥٠٠٠ جنيه مرة واحدة. الدومين والاستضافة على حسابك أنت، فمفيش اشتراك شهري. ٥٠٪ مقدم والباقي لما الصفحة تطلع. والسورس كود كامل بتاعك خلال ٤٨ ساعة.</p>
+      <a href="https://wa.me/201063194108?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%85%D9%8A%D8%B9%D8%A7%D8%AF%20%D9%81%D9%8A%20%D8%AD%D9%85%D8%A7%D8%AF%D8%A9%20%D8%B5%D9%84%D8%A7%D8%AD%20%D8%A7%D9%84%D8%B4%D8%B1%D9%8A%D9%81%20%D9%84%D9%84%D9%85%D8%AD%D8%A7%D9%85%D8%A7%D8%A9%20%D9%88%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86%D9%8A%D8%A9">اطلب الصفحة على واتساب</a>
+    </div>
+  </section>
+</main>
+
+<footer class="w">
+  <b>حمادة صلاح الشريف للمحاماة و الاستشارات القانونية</b>
+  الحى الثالث عشر، الشيخ زايد،، محافظة الجيزة · واتساب <bdi>0106 319 4108</bdi><br>
+  
+  <bdi>©</bdi> <bdi>2027</bdi> · حمادة صلاح الشريف للمحاماة و الاستشارات القانونية
+</footer>
+<div class="bar"><a href="https://wa.me/201063194108?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%85%D9%8A%D8%B9%D8%A7%D8%AF%20%D9%81%D9%8A%20%D8%AD%D9%85%D8%A7%D8%AF%D8%A9%20%D8%B5%D9%84%D8%A7%D8%AD%20%D8%A7%D9%84%D8%B4%D8%B1%D9%8A%D9%81%20%D9%84%D9%84%D9%85%D8%AD%D8%A7%D9%85%D8%A7%D8%A9%20%D9%88%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86%D9%8A%D8%A9">كلمنا على واتساب</a></div>
+</body>
+</html>
